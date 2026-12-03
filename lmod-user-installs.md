@@ -3,7 +3,7 @@
 ## Sharing your software with everyone on the HPC as a module
 
 **Time:** about 30–40 minutes
-**Level:** Intermediate — you should be comfortable with the [HPC Software](hpc-software-basics.md) and [Singularity](singularity-basics.md) pills
+**Level:** Intermediate — you should be comfortable with the [HPC Software](hpc-software-basics) and [Singularity](singularity-basics) pills
 
 By the end of this tutorial, you will be able to:
 
@@ -31,7 +31,7 @@ There are two places where shared software lives on the HPC:
 | Endorsed by RC | Yes | No: whoever installed it maintains it |
 | How people load it | `ml <tool>/<version>` | `ml <tool>/<version>` |
 
-Use the user-installs area when a tool isn't in the catalogue and other people need it too: a lab's pipeline, an old version you had to build yourself, a tool from a vendor installer. If it's a common tool, it's better to ask RC to add it to the catalogue (see the [HPC Software](hpc-software-basics.md) pill).
+Use the user-installs area when a tool isn't in the catalogue and other people need it too: a lab's pipeline, an old version you had to build yourself, a tool from a vendor installer. If it's a common tool, it's better to ask RC to add it to the catalogue (see the [HPC Software](hpc-software-basics) pill).
 
 Each institute has its own area (`/jic/`, `/ei/`, `/tsl/`, `/qib/`). All HPC users can read and run everything in them, and JIC users can write to the JIC one.
 
@@ -60,7 +60,7 @@ Every version of every tool gets its own folder under `software/`, and a modulef
 
 ## 3. Get the image
 
-Download or build the image as in the [Singularity](singularity-basics.md) pill: on `software23`, with Singularity's cache and temporary folder in `/tmp`. Then check it runs:
+Download or build the image as in the [Singularity](singularity-basics) pill: on `software23`, with Singularity's cache and temporary folder in `/tmp`. Then check it runs:
 
 ```bash
 ssh software23

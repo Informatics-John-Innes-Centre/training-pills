@@ -3,7 +3,7 @@
 ## Running tools from containers on the HPC
 
 **Time:** about 30–40 minutes
-**Level:** Beginner — you should be comfortable with the [Linux](linux-basics.md) and [Slurm](slurm-basics.md) basics
+**Level:** Beginner — you should be comfortable with the [Linux](linux-basics) and [Slurm](slurm-basics) basics
 
 By the end of this tutorial, you will be able to:
 
@@ -41,7 +41,7 @@ Why this helps:
 - **Nothing to install:** no conda solving, no dependency conflicts.
 - **Shareable:** you can put an image in a group folder and everyone uses the same one.
 
-> **Do you need a container?** For a quick analysis, a module or Software Catalogue package is often simpler (see the [HPC Software](hpc-software-basics.md) pill). Containers shine when you need the exact same software everywhere, or a pipeline provides the images.
+> **Do you need a container?** For a quick analysis, a module or Software Catalogue package is often simpler (see the [HPC Software](hpc-software-basics) pill). Containers shine when you need the exact same software everywhere, or a pipeline provides the images.
 
 > **Singularity and Apptainer** are the same tool under two names (Apptainer is the newer, community-maintained branch). Commands are identical; replace `singularity` with `apptainer` where that's what is installed. Docker is the other well-known container tool, but it isn't available on the HPC. Singularity can run Docker images, though.
 
@@ -209,4 +209,4 @@ Work through the following steps yourself to make sure everything sticks:
 - [ ] Run `seqkit stats` on a FASTQ file in scratch, first without and then with `-B /jic/scratch`, and see the difference
 - [ ] Write a Slurm job that runs the same command from the `.sif`
 - [ ] Open `singularity shell` on the image and look around (`which seqkit`, `cat /etc/os-release`)
-- [ ] Compare `seqkit version` from the container with a conda-installed `seqkit` (see the [conda](conda-basics.md) pill)
+- [ ] Compare `seqkit version` from the container with a conda-installed `seqkit` (see the [conda](conda-basics) pill)

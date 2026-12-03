@@ -3,7 +3,7 @@
 ## From FASTQ files to a cohort VCF with parabricks-germline-nf
 
 **Time:** about 45–60 minutes (plus queue time for the GPU test)
-**Level:** Intermediate — assumes you have done the [Slurm](slurm-basics.md), [git](git-basics.md), [conda](conda-basics.md) and [Singularity](singularity-basics.md) pills
+**Level:** Intermediate — assumes you have done the [Slurm](slurm-basics), [git](git-basics), [conda](conda-basics) and [Singularity](singularity-basics) pills
 
 By the end of this tutorial, you will be able to:
 
@@ -82,7 +82,7 @@ Repository: `https://git.nbi.ac.uk/workflows/parabricks-germline-nf`
 
 > **Internet access:** `software23` is the only node with internet access. Anything that downloads (creating the conda environment, building containers) has to be done there: `ssh software23`. Running the pipeline happens everywhere else, offline.
 
-**Nextflow in a conda environment.** If you haven't used conda on the HPC yet, do the [conda](conda-basics.md) pill first: it covers the `~/.condarc` channel setup that JIC requires (Anaconda's own channels are blocked). Then, on `software23`:
+**Nextflow in a conda environment.** If you haven't used conda on the HPC yet, do the [conda](conda-basics) pill first: it covers the `~/.condarc` channel setup that JIC requires (Anaconda's own channels are blocked). Then, on `software23`:
 
 ```bash
 ssh software23
@@ -114,7 +114,7 @@ The launcher script (Section 8) sets this for you; you only need it when running
 
 ## 5. Containers
 
-Every step runs inside a Singularity container, so you don't install BWA, Parabricks or bcftools yourself. The [Singularity](singularity-basics.md) pill explains how containers work. The images are too big for git (Parabricks alone is several GB), so the repo holds small **definition files** (`containers/*.def`) instead.
+Every step runs inside a Singularity container, so you don't install BWA, Parabricks or bcftools yourself. The [Singularity](singularity-basics) pill explains how containers work. The images are too big for git (Parabricks alone is several GB), so the repo holds small **definition files** (`containers/*.def`) instead.
 
 - **Using the shared install:** the images are already built, in `$PIPE/containers/sif/`, and the `jic` profile uses them. There's nothing to do.
 - **Building your own** (e.g. for your own clone of the repo): building needs internet and root rights, both available on `software23`:
@@ -190,7 +190,7 @@ $BCFTOOLS query -f '[%GT\n]' results_test/merged/test.vcf.gz | sort | uniq -c
 
 The last command should show only `0/0` (38) and `1/1` (64), and no `./.`: every sample is well covered in the test data, so every sample has a real genotype at every site.
 
-Or load it as a module or a Software Catalogue package; the [HPC Software](hpc-software-basics.md) pill explains both:
+Or load it as a module or a Software Catalogue package; the [HPC Software](hpc-software-basics) pill explains both:
 
 ```bash
 ml av bcftools                  # list the module versions, then e.g. ml bcftools/<version>

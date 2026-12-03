@@ -3,7 +3,7 @@
 ## Finding and loading software on the HPC
 
 **Time:** about 20–30 minutes
-**Level:** Beginner — you should be comfortable with the [Linux](linux-basics.md) command line
+**Level:** Beginner — you should be comfortable with the [Linux](linux-basics) command line
 
 By the end of this tutorial, you will be able to:
 
@@ -40,8 +40,8 @@ There are four ways to get a tool. Try them in this order:
 | --- | --- |
 | **Lmod module** (`ml`) | The tool is installed as a module. Quickest. |
 | **Software Catalogue** (`source package`) | The tool is in the HPC Software Catalogue. |
-| **Conda** | Neither has it, or you need a version they don't have. See the [conda](conda-basics.md) pill. |
-| **Container** (`singularity exec`) | You want exactly the same software everywhere, or a pipeline already provides an image. See the [Singularity](singularity-basics.md) pill. |
+| **Conda** | Neither has it, or you need a version they don't have. See the [conda](conda-basics) pill. |
+| **Container** (`singularity exec`) | You want exactly the same software everywhere, or a pipeline already provides an image. See the [Singularity](singularity-basics) pill. |
 
 ## 2. Lmod modules
 
@@ -120,13 +120,13 @@ source package <ID>      # e.g. a catalogue package
 samtools flagstat -@ 4 sample.bam > sample.flagstat.txt
 ```
 
-> **Why this matters:** a command that works in your terminal can fail with `command not found` in a job if the script itself doesn't load the software. It's the most common reason a job fails within seconds. The [Slurm](slurm-basics.md) pill covers job scripts in more detail.
+> **Why this matters:** a command that works in your terminal can fail with `command not found` in a job if the script itself doesn't load the software. It's the most common reason a job fails within seconds. The [Slurm](slurm-basics) pill covers job scripts in more detail.
 
 ## 5. When the tool isn't there
 
 1. Check both places: `ml spider <tool>` **and** `catalogue --search <tool>`. Names can differ, e.g. `blast+` or `ncbi-blast`.
 2. Search by command instead of package name: `ml keyword <command>`.
-3. Install it yourself with conda ([conda](conda-basics.md) pill), or use a ready-made container image ([Singularity](singularity-basics.md) pill).
+3. Install it yourself with conda ([conda](conda-basics) pill), or use a ready-made container image ([Singularity](singularity-basics) pill).
 4. If many people would use it, request or vote for it on https://software.hpc.nbi.ac.uk.
 
 ## 6. A few habits worth building

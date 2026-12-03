@@ -79,7 +79,7 @@ sudo mount.cifs //jic-hpc-data/project-scratch projects/ \
 
 `domain=nr4` is NBI's AD domain; `user=$(id -un)` and `uid=$(id -u)` fill in your own username and user ID automatically, so the mounted files show up owned by you rather than root.
 
-> **On linux-playground specifically**, you don't need any of this for your own U drive — the [Linux Playground](linux-playground.md) pill's `mountu` command does it for you.
+> **On linux-playground specifically**, you don't need any of this for your own U drive — the [Linux Playground](linux-playground) pill's `mountu` command does it for you.
 
 ## 6. Path formats, side by side
 

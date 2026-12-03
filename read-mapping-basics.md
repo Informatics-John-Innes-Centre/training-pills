@@ -3,7 +3,7 @@
 ## From FASTQ reads to a sorted, indexed BAM on linux-playground
 
 **Time:** about 40–50 minutes
-**Level:** Beginner — assumes you can move around the command line ([Linux](linux-basics.md) pill); the [md5sum](md5sum-basics.md) and [pipes](pipes-redirection-basics.md) pills help
+**Level:** Beginner — assumes you can move around the command line ([Linux](linux-basics) pill); the [md5sum](md5sum-basics) and [pipes](pipes-redirection-basics) pills help
 
 By the end of this tutorial, you will be able to:
 
@@ -36,7 +36,7 @@ Each sample is **paired-end** Illumina MiSeq data, with reads of 301 bases: `_R1
 
 ## 2. Log in and set up your folder
 
-Connect to **linux-playground** with PuTTY (Windows) or a terminal (Mac, Linux, [WSL](wsl-basics.md)). First time? The [Linux Playground](linux-playground.md) pill walks through logging in and linking your U drive.
+Connect to **linux-playground** with PuTTY (Windows) or a terminal (Mac, Linux, [WSL](wsl-basics)). First time? The [Linux Playground](linux-playground) pill walks through logging in and linking your U drive.
 
 ```bash
 ssh <your-username>@linux-playground.nbi.ac.uk
@@ -103,11 +103,11 @@ M49S1_R1.fastq.gz: OK
 ...
 ```
 
-Every line should say `OK`. Anything else means the file is damaged: download it again before going further. The [md5sum](md5sum-basics.md) pill covers this in more detail.
+Every line should say `OK`. Anything else means the file is damaged: download it again before going further. The [md5sum](md5sum-basics) pill covers this in more detail.
 
 ## 5. Look at the data first
 
-**The reads (FASTQ).** Four lines per read: a name, the sequence, a `+`, and one quality letter per base. The files are gzipped, so read them with `zcat` (see the [compression](compression-basics.md) pill):
+**The reads (FASTQ).** Four lines per read: a name, the sequence, a `+`, and one quality letter per base. The files are gzipped, so read them with `zcat` (see the [compression](compression-basics) pill):
 
 ```bash
 zcat rawdata/5406_R1.fastq.gz | head -4
@@ -154,9 +154,9 @@ bwa              # prints its version and the list of commands
 samtools --version
 ```
 
-If either says `command not found`, ask the trainer, or load it as you would on the HPC (see the [HPC Software](hpc-software-basics.md) pill).
+If either says `command not found`, ask the trainer, or load it as you would on the HPC (see the [HPC Software](hpc-software-basics) pill).
 
-> **Stuck at any step?** Ask `biowizard`, linux-playground's built-in helper, in plain English: `biowizard why did that fail?` See the [Linux Playground](linux-playground.md) pill for how it works.
+> **Stuck at any step?** Ask `biowizard`, linux-playground's built-in helper, in plain English: `biowizard why did that fail?` See the [Linux Playground](linux-playground) pill for how it works.
 
 ## 7. Index the reference (once)
 
@@ -254,7 +254,7 @@ Compare yours with the provided result: `samtools flagstat mappings/5406.bam`.
 
 Typing four commands per sample gets old fast. Two improvements:
 
-**Skip the SAM file.** Pipe `bwa mem` straight into `samtools sort` (see the [pipes](pipes-redirection-basics.md) pill). Nothing is written until the sorted BAM:
+**Skip the SAM file.** Pipe `bwa mem` straight into `samtools sort` (see the [pipes](pipes-redirection-basics) pill). Nothing is written until the sorted BAM:
 
 ```bash
 bwa mem reference/refSNP.fasta rawdata/M49S1_R1.fastq.gz rawdata/M49S1_R2.fastq.gz \
@@ -262,7 +262,7 @@ bwa mem reference/refSNP.fasta rawdata/M49S1_R1.fastq.gz rawdata/M49S1_R2.fastq.
 samtools index mymappings/M49S1.bam
 ```
 
-**Loop over the samples.** Each sample's name is everything before `_R1.fastq.gz` (see the [shell scripting](shell-scripting-basics.md) pill):
+**Loop over the samples.** Each sample's name is everything before `_R1.fastq.gz` (see the [shell scripting](shell-scripting-basics) pill):
 
 ```bash
 for R1 in rawdata/*_R1.fastq.gz; do
@@ -277,7 +277,7 @@ ls mymappings/
 
 You should end up with a `.bam` and a `.bam.bai` for all seven samples, each with about 99% of reads mapped.
 
-> **On real data:** add `-t 4` to `bwa mem` (and `-@ 4` to `samtools sort`) to use 4 CPUs, and run it as a [Slurm](slurm-basics.md) job on the HPC rather than on a shared machine.
+> **On real data:** add `-t 4` to `bwa mem` (and `-@ 4` to `samtools sort`) to use 4 CPUs, and run it as a [Slurm](slurm-basics) job on the HPC rather than on a shared machine.
 
 ## 12. Look for variation
 

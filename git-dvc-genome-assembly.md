@@ -3,7 +3,7 @@
 ## Keeping track of which assembly actually produced your results
 
 **Time:** about 20–25 minutes
-**Level:** Intermediate — assumes you're comfortable with [Git Basics](git-basics.md) and have run at least one assembly
+**Level:** Intermediate — assumes you're comfortable with [Git Basics](git-basics) and have run at least one assembly
 
 By the end of this tutorial, you will be able to:
 
