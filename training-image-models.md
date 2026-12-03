@@ -142,7 +142,7 @@ git remote add origin https://git.nbi.ac.uk/<your-group>/my-project.git
 git push -u origin main
 ```
 
-Later, `git pull template main` brings in template updates (never while a sweep is running).
+Later, `git pull --no-rebase --no-edit template main` brings in template updates (never while a sweep is running). `--no-rebase` merges them with your own commits instead of rewriting those, which matters because DVC experiments are recorded against your commits.
 
 **Check the setup.** One command checks the node, the environment, git and the container, and prints the fix for anything missing:
 
@@ -445,6 +445,7 @@ Fix the cause and run `sbatch submit.sh` again. Thanks to `-resume`, finished tr
 - **`CondaSSLError … self-signed certificate`:** the HPC only reaches conda through the mirror set in `~/.condarc` (`repo.prefix.dev`). Don't use `conda.anaconda.org` URLs.
 - **`CUDA out of memory`:** lower `train.batch` or `train.imgsz`.
 - **`src/ or dvc.yaml changed since experiment…`:** you edited the code while a run was training. The experiment can't be recorded against code that didn't produce it. `git stash` your edits and resubmit: training is reused.
+- **`Need to specify how to reconcile divergent branches`** on `git pull`: add `--no-rebase --no-edit` (Section 4).
 - **`sbatch: command not found`:** you're on `software23`, which only downloads. Submit from an `interactive` session.
 - **`Authentication failed` on `git pull` or `git push`:** use a personal access token as the password (Section 4).
 - **`URL using bad/illegal format`:** the git remote mixes two styles. HTTPS uses a slash, `https://git.nbi.ac.uk/<group>/<repo>.git`; SSH uses a colon, `git@git.nbi.ac.uk:<group>/<repo>.git`. Fix it with `git remote set-url origin <correct URL>`.
@@ -484,7 +485,7 @@ Fix the cause and run `sbatch submit.sh` again. Thanks to `-resume`, finished tr
 | `dvc exp remove <name>` | Delete an experiment |
 | `./scripts/export_model.sh <name>` | Copy an experiment's model out, ready for analysis |
 | `sbatch scripts/predict.sh <model> <images> <out.csv>` | Count or classify a folder of images on a GPU |
-| `git pull template main` | Bring in template updates (not during a sweep) |
+| `git pull --no-rebase --no-edit template main` | Bring in template updates (not during a sweep) |
 
 ## Practice exercise
 
