@@ -105,7 +105,7 @@ dvc plots diff a b --open # compare two experiments' charts
 
 > **Internet access:** `software23` is the only node with internet access, and it **can't submit Slurm jobs**. Do everything that downloads (container, pretrained models) on `software23`, and submit runs from a login node.
 
-**The environment comes first.** git, DVC and Nextflow all come from one conda environment; the training software lives in the container. git is **not** installed on the HPC by default, so activate the environment before anything else. A shared copy is ready, so there's nothing to install:
+**The environment comes first.** git, DVC and Nextflow all come from one conda environment; the training software lives in the container. Not every node has git, and where it is installed the version varies, so activate the environment before anything else: then every command below uses the same git, DVC and Nextflow on every node. A shared copy is ready, so there's nothing to install:
 
 ```bash
 ssh software23
