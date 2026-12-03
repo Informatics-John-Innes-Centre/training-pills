@@ -340,7 +340,7 @@ The leaderboard for the latest sweep, best first, is in `nf-results/leaderboard.
 
 Each sweep also writes `nf-results/report.html`, a one-page summary for people who don't use the command line: the ranking, every experiment's training curves, the best one in detail (confusion matrix and recall per class, or predicted against true counts), a short guide to the scores, and the commit behind each result. It is one self-contained file, so you can open it offline, email it, or show it in a meeting.
 
-To open it, make your project folder visible from your computer. In Windows File Explorer, map `\\jic-hpc-data\Group-Scratch\<your-username>` (macOS: Finder → Go → Connect to Server, `smb://jic-hpc-data/group-scratch/<your-username>`), browse to the project's `nf-results` folder and double-click `report.html`. Without a mapped drive, download it from **Files** in Open OnDemand. See the [JIC Network Storage](jic-network-storage) pill for mapping drives.
+To open it, make your project folder visible from your computer. In Windows File Explorer, map `\\jic-hpc-data\Group-Scratch\<Group-Leader>`, where `<Group-Leader>` is your lab's folder, named after the group leader (for example `Jane-Doe`), not your username (macOS: Finder → Go → Connect to Server, `smb://jic-hpc-data/group-scratch/<Group-Leader>`), browse to the project's `nf-results` folder and double-click `report.html`. Without a mapped drive, download it from **Files** in Open OnDemand. See the [JIC Network Storage](jic-network-storage) pill for mapping drives.
 
 To build a report for a different set of experiments, for example the best of several sweeps: `./scripts/report.sh --names <exp1> <exp2>` (or `--prefix <start of the names>`). It reads only git, so it takes seconds.
 

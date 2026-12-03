@@ -44,8 +44,10 @@ Open File Explorer, click the **"…"** (more) menu, then **Map network drive**:
 Pick a free drive letter, and set the folder to the path you were given, e.g.:
 
 ```text
-\\jic-hpc-data\Group-Scratch\<your-username>
+\\jic-hpc-data\Group-Scratch\<Group-Leader>
 ```
+
+`<Group-Leader>` is your lab's folder, not your username: lab folders are named after the group leader, first and last name joined by a hyphen (for example `Jane-Doe`).
 
 Tick **Reconnect at sign-in** so it's there again next time you log in, then **Finish**.
 
@@ -60,7 +62,7 @@ In Finder, open the **Go** menu and choose **Connect to Server…** (`⌘K`):
 Enter the same location as an `smb://` URL instead of a Windows-style path:
 
 ```text
-smb://jic-hpc-data/group-scratch/<your-username>
+smb://jic-hpc-data/group-scratch/<Group-Leader>
 ```
 
 **Connect**, and it mounts under `/Volumes/` and appears in Finder's sidebar.
@@ -87,8 +89,8 @@ The same network location is written differently depending on where you're conne
 
 | OS | Format | Example |
 | --- | --- | --- |
-| Windows | `\\server\share\path` | `\\jic-hpc-data\Group-Scratch\jdoe` |
-| macOS | `smb://server/share/path` | `smb://jic-hpc-data/group-scratch/jdoe` |
+| Windows | `\\server\share\path` | `\\jic-hpc-data\Group-Scratch\Jane-Doe` |
+| macOS | `smb://server/share/path` | `smb://jic-hpc-data/group-scratch/Jane-Doe` |
 | Linux | `//server/share/path` (as a `mount.cifs` argument) | `//jic-hpc-data/group-scratch` |
 
 Same server, same share, same data — just a different separator and prefix per OS.
