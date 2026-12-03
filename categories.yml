@@ -5,6 +5,11 @@
 Getting Started:
   - informatics-websites
 
+AI Image Models:
+  - start-with-image-models
+  - add-images-to-a-dataset
+  - training-image-models
+
 Linux & Command Line:
   - linux-playground
   - linux-basics
@@ -38,7 +43,6 @@ Bioinformatics Tools:
 
 Workflows & Pipelines:
   - parabricks-nextflow
-  - training-image-models
 
 Version Control:
   - git-basics
