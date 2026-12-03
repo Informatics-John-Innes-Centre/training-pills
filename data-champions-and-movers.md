@@ -23,7 +23,7 @@ The main idea to take away:
 
 A Data Champion is a nominated, trusted person in a research group (or a designated JIC Informatics/Research Computing staff member) given the extra access needed to manage that group's data lifecycle properly — downloading data into HPC storage and archiving finished data — rather than every group member having that access by default.
 
-It isn't a separate login or a formal application process: if your group doesn't have one and you think it should, raise it with JIC Informatics (informatics@jic.ac.uk, or the [Wednesday drop-in sessions](https://intranet.nbi.ac.uk/cms/6741) if your institution runs them) — see the [Informatics Websites](informatics-websites.md) pill for other ways to reach the team.
+It isn't a separate login or a formal application process: if your group doesn't have one and you think it should, raise it with JIC Informatics (informatics@jic.ac.uk, or the [Wednesday drop-in sessions](https://intranet.nbi.ac.uk/cms/6741) if your institution runs them) — see the [Informatics Websites](informatics-websites) pill for other ways to reach the team.
 
 ## 2. Downloading data onto HPC storage
 
@@ -44,7 +44,7 @@ Writing to the archive only works from one set of nodes: **`jic-data-mover01`** 
 
 The read/write split is the only thing that changes on a `jic-data-mover` node — storage performance is the same as on scratch, so there's no speed penalty for archiving from there instead of from a login node.
 
-`/jic/archive` also keeps snapshots, the same mechanism covered in the [Recovering Deleted Files from Snapshots](recovering-deleted-files-snapshots.md) pill — so even archived data that gets overwritten or removed by mistake has a recovery path.
+`/jic/archive` also keeps snapshots, the same mechanism covered in the [Recovering Deleted Files from Snapshots](recovering-deleted-files-snapshots) pill — so even archived data that gets overwritten or removed by mistake has a recovery path.
 
 ## 4. A typical archiving workflow
 
@@ -72,7 +72,7 @@ rsync -a -P "/jic/scratch/${GROUP}/${SAMPLE}/" "/jic/archive/${GROUP}/${SAMPLE}/
 tmux attach -t archive
 ```
 
-This is the same `tmux`/`rsync` pairing covered in the [tmux Basics](tmux-basics.md) and [rsync Basics](rsync-basics.md) pills, just run from a `jic-data-mover` node instead of the login node so the write to `/jic/archive` is actually permitted. Everything those two pills teach — naming sessions, detaching/reattaching, the trailing-slash rule, resuming an interrupted transfer by re-running the exact same command — applies unchanged here.
+This is the same `tmux`/`rsync` pairing covered in the [tmux Basics](tmux-basics) and [rsync Basics](rsync-basics) pills, just run from a `jic-data-mover` node instead of the login node so the write to `/jic/archive` is actually permitted. Everything those two pills teach — naming sessions, detaching/reattaching, the trailing-slash rule, resuming an interrupted transfer by re-running the exact same command — applies unchanged here.
 
 ## 5. Why it's worth it
 

@@ -26,7 +26,7 @@ The main idea to take away:
 | A one-off dataset up to 300 GB, internal or external | [Dropoff](https://dropoff.nbi.ac.uk/) |
 | Large datasets (no practical size limit), or transfers you'll repeat | [Globus](https://www.globus.org/) |
 
-Neither Dropoff nor Globus is a substitute for where your data actually lives day to day — see the [JIC Network Storage](jic-network-storage.md) pill for that. These are for getting a copy of it to someone who isn't on the JIC network.
+Neither Dropoff nor Globus is a substitute for where your data actually lives day to day — see the [JIC Network Storage](jic-network-storage) pill for that. These are for getting a copy of it to someone who isn't on the JIC network.
 
 ## 2. Dropoff: the quick option
 

@@ -3,7 +3,7 @@
 ## A shared Linux machine for practising and for training labs
 
 **Time:** about 15–20 minutes
-**Level:** Beginner — no prior experience needed; pairs well with the [Linux](linux-basics.md) pill
+**Level:** Beginner — no prior experience needed; pairs well with the [Linux](linux-basics) pill
 
 By the end of this tutorial, you will be able to:
 
@@ -35,7 +35,7 @@ linux-playground (`linux-playground.nbi.ac.uk`) is a small Linux server run by J
 
 **Use it for:** learning commands, working through pills and course labs, testing a small command before you run it on the HPC.
 
-**Don't use it for:** real analyses, large data, or anything confidential. It is small and shared, other people (including trainers) can see what runs on it, and it isn't backed up. For real work, use the HPC (see the [Slurm](slurm-basics.md) and [Open OnDemand](open-ondemand-basics.md) pills).
+**Don't use it for:** real analyses, large data, or anything confidential. It is small and shared, other people (including trainers) can see what runs on it, and it isn't backed up. For real work, use the HPC (see the [Slurm](slurm-basics) and [Open OnDemand](open-ondemand-basics) pills).
 
 ## 2. Logging in
 
@@ -49,7 +49,7 @@ A black terminal window opens and asks for your username at `login as:`. Type it
 
 ![PuTTY terminal window showing the "login as:" prompt](images/linux-playground/putty-login-prompt.png)
 
-**Windows, Mac, Linux or [WSL](wsl-basics.md): a terminal.** Windows 10 and 11 include `ssh` in PowerShell and Windows Terminal; on a Mac use the Terminal app.
+**Windows, Mac, Linux or [WSL](wsl-basics): a terminal.** Windows 10 and 11 include `ssh` in PowerShell and Windows Terminal; on a Mac use the Terminal app.
 
 ```bash
 ssh <your-username>@linux-playground.nbi.ac.uk
@@ -137,7 +137,7 @@ Everything below is ready to use. Just type its name; there's nothing to load.
 | `Trinity`, `velveth`/`velvetg` | | Transcriptome and genome assembly |
 | `quicktree` | | Phylogenetic trees |
 | `python3` | 3.12 | Python scripting |
-| `conda` | 25.1 | Installing more software (see the [conda](conda-basics.md) pill) |
+| `conda` | 25.1 | Installing more software (see the [conda](conda-basics) pill) |
 | `git`, `nano`, `vim`, `tmux` | | Version control, editing, persistent sessions |
 
 Check where a tool is and which version you're running:
@@ -292,4 +292,4 @@ Work through the following steps yourself to make sure everything sticks:
 - [ ] Find `bwa` and `samtools` with `command -v`, and print their versions
 - [ ] Run a command that fails (try `bwa mem nofile.fa`), then ask `biowizard why did that fail?`
 - [ ] Log in from a second window, and log out of both with `exit`
-- [ ] Now try the [Linux](linux-basics.md) pill's exercises here
+- [ ] Now try the [Linux](linux-basics) pill's exercises here

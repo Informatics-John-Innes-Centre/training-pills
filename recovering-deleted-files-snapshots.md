@@ -63,7 +63,7 @@ Permissions inside a snapshot are identical to the permissions on the live data 
 
 ## 4. When a snapshot won't save you
 
-- The file lived only on your laptop, an external drive, or somewhere else that was never on backed-up institute storage — see the [JIC Network Storage](jic-network-storage.md) pill for what's actually covered
+- The file lived only on your laptop, an external drive, or somewhere else that was never on backed-up institute storage — see the [JIC Network Storage](jic-network-storage) pill for what's actually covered
 - Too much time has passed and the relevant snapshot has already rolled off
 - The data was never written to a snapshotted location in the first place (e.g. a scratch area with no retention policy)
 

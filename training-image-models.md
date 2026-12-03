@@ -3,7 +3,7 @@
 ## Counting and classification models on the GPU nodes, with every run on record
 
 **Time:** about 45–60 minutes (plus queue time for the GPU test)
-**Level:** Intermediate — assumes you have done the [Slurm](slurm-basics.md), [git](git-basics.md), [conda](conda-basics.md) and [Singularity](singularity-basics.md) pills
+**Level:** Intermediate — assumes you have done the [Slurm](slurm-basics), [git](git-basics), [conda](conda-basics) and [Singularity](singularity-basics) pills
 
 By the end of this tutorial, you will be able to:
 
@@ -99,7 +99,7 @@ dvc plots diff a b --open # compare two experiments' charts
 
 > **A DVC remote is optional.** Just as git can push to a remote (GitLab), DVC can push the large files to shared storage (`dvc push` / `dvc pull`) so others can download your models and data. Here we use DVC only for **version control**: everything stays in your project's DVC cache (`.dvc/cache`), which is enough to record, compare and reproduce every experiment. A remote can be added later without changing anything else.
 
-> **Nextflow in one line:** it turns a list of experiments into Slurm jobs, runs them in a fixed container and remembers which finished, so a failed run picks up where it stopped (`-resume`). The [Parabricks](parabricks-nextflow.md) pill covers it in more depth.
+> **Nextflow in one line:** it turns a list of experiments into Slurm jobs, runs them in a fixed container and remembers which finished, so a failed run picks up where it stopped (`-resume`). The [Parabricks](parabricks-nextflow) pill covers it in more depth.
 
 ## 4. One-time setup
 
@@ -112,7 +112,7 @@ git config --global user.name "Your Name"
 git config --global user.email "you@nbi.ac.uk"
 ```
 
-**The conda environment.** It holds Nextflow and DVC; the training software lives in the container. If you haven't used conda on the HPC, do the [conda](conda-basics.md) pill first for the `~/.condarc` channel setup. On `software23`:
+**The conda environment.** It holds Nextflow and DVC; the training software lives in the container. If you haven't used conda on the HPC, do the [conda](conda-basics) pill first for the `~/.condarc` channel setup. On `software23`:
 
 ```bash
 ssh software23

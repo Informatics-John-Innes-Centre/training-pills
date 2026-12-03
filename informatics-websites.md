@@ -44,7 +44,7 @@ Both log you in with your normal JIC username and password.
 | [Training Pills](https://informatics.jic.ac.uk/training-pills/) | Short self-guided tutorials like this one, on Linux, git, Slurm, Singularity and more. |
 | [Training Repo](https://repo.informatics.jic.ac.uk) | Exercises, slides and data from our workshops and drop-in sessions, to download. |
 | [Data Management Guide](https://jic-datamanagement.informatics.jic.ac.uk/data-management) | The Data Management course: storage, backups, sharing large datasets and uploading to public archives. |
-| `linux-playground.nbi.ac.uk` | A small Linux server for practising the command line safely. See the [Linux Playground](linux-playground.md) pill. |
+| `linux-playground.nbi.ac.uk` | A small Linux server for practising the command line safely. See the [Linux Playground](linux-playground) pill. |
 | [JIC Training Hub](https://training.jic.ac.uk) | JIC's courses for external scientists and the wider community. |
 | [Wheat Training](https://www.wheat-training.com) | Background and practical resources for anyone starting to work on wheat. |
 
@@ -109,10 +109,10 @@ These are run by NBI Research Computing, not by Informatics, but you will use th
 
 | Site | What it's for | Pill |
 | --- | --- | --- |
-| [software.hpc.nbi.ac.uk](https://software.hpc.nbi.ac.uk) | The HPC Software Catalogue: search for a tool, see which versions exist, request new ones | [HPC Software](hpc-software-basics.md) |
-| [ood.hpc.nbi.ac.uk](https://ood.hpc.nbi.ac.uk) | Open OnDemand: the HPC in your browser (files, jobs, RStudio, Jupyter) | [Open OnDemand](open-ondemand-basics.md) |
-| [dropoff.nbi.ac.uk](https://dropoff.nbi.ac.uk) | Sending and receiving files too big for email | [Dropoff and Globus](dropoff-globus.md) |
-| [git.nbi.ac.uk](https://git.nbi.ac.uk) | NBI's GitLab, for your code and pipelines | [Git](git-basics.md) |
+| [software.hpc.nbi.ac.uk](https://software.hpc.nbi.ac.uk) | The HPC Software Catalogue: search for a tool, see which versions exist, request new ones | [HPC Software](hpc-software-basics) |
+| [ood.hpc.nbi.ac.uk](https://ood.hpc.nbi.ac.uk) | Open OnDemand: the HPC in your browser (files, jobs, RStudio, Jupyter) | [Open OnDemand](open-ondemand-basics) |
+| [dropoff.nbi.ac.uk](https://dropoff.nbi.ac.uk) | Sending and receiving files too big for email | [Dropoff and Globus](dropoff-globus) |
+| [git.nbi.ac.uk](https://git.nbi.ac.uk) | NBI's GitLab, for your code and pipelines | [Git](git-basics) |
 
 ## 7. Getting help
 
