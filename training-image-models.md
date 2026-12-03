@@ -103,7 +103,17 @@ dvc plots diff a b --open # compare two experiments' charts
 
 ## 4. One-time setup
 
-> **Internet access:** `software23` is the only node with internet access, and it **can't submit Slurm jobs**. Do everything that downloads (conda environment, container, pretrained models) on `software23`, and submit runs from a login node.
+> **Internet access:** `software23` is the only node with internet access, and it **can't submit Slurm jobs**. Do everything that downloads (container, pretrained models) on `software23`, and submit runs from a login node.
+
+**The environment comes first.** git, DVC and Nextflow all come from one conda environment; the training software lives in the container. git is **not** installed on the HPC by default, so activate the environment before anything else. A shared copy is ready, so there's nothing to install:
+
+```bash
+ssh software23
+conda activate /jic/common/workflows/ai/envs/vision-dvc
+git --version                                  # git now works
+```
+
+If you haven't used conda on the HPC yet, do the [conda](conda-basics) pill first: it sets up `~/.condarc`, which `conda activate` needs. Activate the environment again in **every new session** (login node, `interactive`, `software23`) before running `git` or `dvc`; `submit.sh` and `predict.sh` take care of themselves.
 
 **Git identity.** Saving experiments makes git commits, so git needs to know who you are (once per account):
 
@@ -112,20 +122,17 @@ git config --global user.name "Your Name"
 git config --global user.email "you@nbi.ac.uk"
 ```
 
-**The conda environment.** It holds Nextflow and DVC; the training software lives in the container. If you haven't used conda on the HPC, do the [conda](conda-basics) pill first for the `~/.condarc` channel setup. On `software23`:
+**Get the template:**
 
 ```bash
-ssh software23
 cd /jic/scratch/groups/<your-group>/<you>
 git clone https://git.nbi.ac.uk/workflows/ai-classification-dvc-tracked.git my-project
 cd my-project
-conda env create -f environment.yml          # creates the "vision-dvc" environment
-conda activate vision-dvc
 ```
 
 > **GitLab asks for a password?** Over HTTPS it usually wants a **personal access token**, not your normal password: in GitLab, avatar → *Preferences* → *Access tokens*, with the `read_repository` and `write_repository` scopes. Paste the token when asked for the password. `git config --global credential.helper 'cache --timeout=28800'` remembers it for a working day.
 
-> **Already have a Nextflow environment** (e.g. `nf-env` from the Parabricks pill)? Add DVC to it instead: `conda install -n nf-env -c conda-forge dvc pyyaml`, then put `export NF_CONDA_ENV=nf-env` in your `~/.bashrc` so the launcher uses it.
+> **Want your own environment?** Run `./scripts/install_env.sh` on `software23` (about 25 minutes); it creates `vision-dvc`, which the scripts then use instead of the shared one. Don't use `conda env create -f environment.yml` on its own: through the JIC conda mirror, conda's default solver reports Nextflow as *"not available"*, so the script adds it in a separate step. Using an environment you already have, such as `nf-env` from the [Parabricks](parabricks-nextflow) pill? It needs git, DVC, pyyaml and Nextflow; put `export NF_CONDA_ENV=nf-env` in your `~/.bashrc` so the launcher uses it.
 
 **Make it your own project.** Your experiments are pushed to git, so each project needs a repository of its own. Create an empty one on git.nbi.ac.uk, then keep the template as a second remote, called `template`, so you can pick up its improvements later:
 
@@ -136,6 +143,12 @@ git push -u origin main
 ```
 
 Later, `git pull template main` brings in template updates (never while a sweep is running).
+
+**Check the setup.** One command checks the node, the environment, git and the container, and prints the fix for anything missing:
+
+```bash
+./scripts/check_setup.sh
+```
 
 **The training container.** All training runs in one Singularity image with PyTorch, Ultralytics YOLO and timm. **A shared copy is installed** at `/jic/common/workflows/ai/containers/vision-train.sif`, like the Parabricks pipeline's images, and the scripts use it automatically, so normally there's nothing to do.
 
@@ -189,7 +202,7 @@ exit
     └── test/                         ...
 ```
 
-Annotation tools such as CVAT, Label Studio and Roboflow export this "YOLO" format. Set `count.classes` in `params.yaml` to one name per class number, in order: `[head]` for one class, or `[ripe, unripe]` when `0` is ripe and `1` is unripe.
+Annotation tools such as CVAT, Label Studio and Roboflow export this "YOLO" format. Polygons work too (a class number followed by `x y` pairs, e.g. 4 corners of a rotated box): YOLO trains on the upright box around each polygon, so there's no need to convert them. Set `count.classes` in `params.yaml` to one name per class number, in order: `[head]` for one class, or `[ripe, unripe]` when `0` is ripe and `1` is unripe.
 
 *For classification*, use one folder per class. The pipeline splits them into training, validation and test images itself (70/15/15, the same way every time):
 
@@ -239,6 +252,7 @@ For this first test, it's easiest to **watch it live** from an `interactive` ses
 
 ```bash
 interactive
+conda activate /jic/common/workflows/ai/envs/vision-dvc     # every new session: for git and dvc
 cd /jic/scratch/groups/<your-group>/<you>/my-project
 bash submit.sh -profile jic,test
 ```
@@ -423,6 +437,10 @@ Fix the cause and run `sbatch submit.sh` again. Thanks to `-resume`, finished tr
 
 **Common causes:**
 
+- **Not sure what's wrong with the setup:** run `./scripts/check_setup.sh`. It lists each problem with the command that fixes it.
+- **`git: command not found`:** the environment isn't active. git comes with it: `conda activate /jic/common/workflows/ai/envs/vision-dvc`.
+- **`PackagesNotFoundError: … nextflow`** when building your own environment: conda's default solver can't see Nextflow through the JIC mirror. Use `./scripts/install_env.sh`, or the shared environment.
+- **`CondaSSLError … self-signed certificate`:** the HPC only reaches conda through the mirror set in `~/.condarc` (`repo.prefix.dev`). Don't use `conda.anaconda.org` URLs.
 - **`CUDA out of memory`:** lower `train.batch` or `train.imgsz`.
 - **`src/ or dvc.yaml changed since experiment…`:** you edited the code while a run was training. The experiment can't be recorded against code that didn't produce it. `git stash` your edits and resubmit: training is reused.
 - **`sbatch: command not found`:** you're on `software23`. Submit from a login node.
@@ -446,7 +464,9 @@ Fix the cause and run `sbatch submit.sh` again. Thanks to `-resume`, finished tr
 
 | Command | What it does |
 | --- | --- |
-| `ssh software23` | The only node with internet: environment, container, pretrained models |
+| `ssh software23` | The only node with internet: container, pretrained models |
+| `conda activate /jic/common/workflows/ai/envs/vision-dvc` | The shared environment: git, DVC and Nextflow (first, before any git command) |
+| `./scripts/check_setup.sh` | Check the node, environment, git and container; prints the fix for each problem |
 | `./containers/build.sh` | Build your own training container, if the shared one doesn't suit (on `software23`) |
 | `./scripts/fetch_weights.sh --for params.yaml sweep.yaml` | Download the pretrained weights your setup uses (on `software23`) |
 | `dvc add models/pretrained` | Version the pretrained weights |
@@ -467,7 +487,8 @@ Fix the cause and run `sbatch submit.sh` again. Thanks to `-resume`, finished tr
 
 Work through the following steps yourself to make sure everything sticks:
 
-- [ ] Set your git name and email, clone the template on `software23`, make it your own project (`template` + `origin` remotes) and create the conda environment
+- [ ] On `software23`, activate the shared environment, set your git name and email, clone the template and make it your own project (`template` + `origin` remotes)
+- [ ] Run `./scripts/check_setup.sh` until it reports `Setup OK`
 - [ ] Check the shared container exists: `ls /jic/common/workflows/ai/containers/`
 - [ ] Fetch the test's models with `--for tests/params.count.yaml tests/sweep.count.yaml`, and version them with `dvc add models/pretrained`
 - [ ] In an `interactive` session, run `bash submit.sh -profile jic,test` and watch the jobs go through

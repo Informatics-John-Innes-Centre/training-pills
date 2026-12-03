@@ -82,15 +82,24 @@ Repository: `https://git.nbi.ac.uk/workflows/parabricks-germline-nf`
 
 > **Internet access:** `software23` is the only node with internet access. Anything that downloads (creating the conda environment, building containers) has to be done there: `ssh software23`. Running the pipeline happens everywhere else, offline.
 
-**Nextflow in a conda environment.** If you haven't used conda on the HPC yet, do the [conda](conda-basics) pill first: it covers the `~/.condarc` channel setup that JIC requires (Anaconda's own channels are blocked). Then, on `software23`:
+**Nextflow comes from a conda environment.** If you haven't used conda on the HPC yet, do the [conda](conda-basics) pill first: it covers the `~/.condarc` channel setup that JIC requires (Anaconda's own channels are blocked). A shared environment with Nextflow is already installed, so there's nothing to build:
 
 ```bash
-ssh software23
-conda create -n nf-env nextflow
-conda activate nf-env
+conda activate /jic/common/workflows/envs/nextflow
 nextflow -version
-exit
 ```
+
+The launcher (Section 8) uses this shared environment by itself, so you only activate it to run `nextflow` by hand.
+
+> **Want your own environment?** Build it on `software23` with the pipeline's script (about 10–15 minutes); it creates `nf-env`:
+>
+> ```bash
+> ssh software23
+> /jic/common/workflows/parabricks-germline-nf/scripts/install_nextflow_env.sh
+> exit
+> ```
+>
+> Don't use `conda create -n nf-env nextflow`: through the JIC conda mirror, conda's default solver reports *"PackagesNotFoundError: nextflow"* even though the package is there. The script installs Nextflow in a separate step that works. To make the launcher use your own environment, start it with `NF_CONDA_ENV=nf-env sbatch ...`.
 
 **The pipeline is already installed.** A shared copy lives in `/jic/common/workflows/parabricks-germline-nf`, so there's nothing to clone. You run it from **your own project folder**, in scratch where there is space; `work/` and `results/` are written there, never in the shared copy. Save the path in a variable to keep commands short:
 
@@ -160,7 +169,7 @@ It also prints how FASTQ pairs were grouped, for example `Samplesheet: 762 FASTQ
 
 ```bash
 interactive
-conda activate nf-env
+conda activate /jic/common/workflows/envs/nextflow
 export NXF_OFFLINE=true
 cd /jic/scratch/groups/<your-group>/<you>/my-project
 nextflow run $PIPE -profile test,stub -stub
@@ -172,7 +181,7 @@ Every process should finish with a ✔.
 
 ```bash
 cd /jic/scratch/groups/<your-group>/<you>/my-project
-NF_CONDA_ENV=nf-env sbatch $PIPE/scripts/submit_slurm.sh -profile jic,test \
+sbatch $PIPE/scripts/submit_slurm.sh -profile jic,test \
     --jic_gpu_scratch_gb 50 --min_scratch_gb 0 \
     --max_cpus 8 --max_memory '64 GB' --gpu_ladder '1:8:64'
 ```
@@ -201,14 +210,14 @@ catalogue --search bcftools     # or find it in the catalogue, then: source pack
 
 ```bash
 cd /jic/scratch/groups/<your-group>/<you>/my-project
-NF_CONDA_ENV=nf-env sbatch $PIPE/scripts/submit_slurm.sh -profile jic \
+sbatch $PIPE/scripts/submit_slurm.sh -profile jic \
     --samplesheet /path/to/samplesheet.csv \
     --ref /path/to/genome.fa \
     --prefix my_cohort \
     --outdir results
 ```
 
-`submit_slurm.sh` runs Nextflow itself as a small, long-running Slurm job, the **head job**, in the folder you submit from. It activates your conda environment, sets the offline variables and always adds `-resume`. The head job then submits every real task as its own Slurm job.
+`submit_slurm.sh` runs Nextflow itself as a small, long-running Slurm job, the **head job**, in the folder you submit from. It activates the Nextflow environment (yours if you set `NF_CONDA_ENV`, otherwise the shared one), sets the offline variables and always adds `-resume`. The head job then submits every real task as its own Slurm job.
 
 Useful options:
 
@@ -285,6 +294,8 @@ Fix the cause, then resubmit **the same command**. Thanks to `-resume`, only the
 
 - **`Process requirement exceeds available memory`** when running by hand in a small `interactive` session: the local executor won't start a task that asks for more than the session has. Use the `stub` profile for dry runs, and `sbatch` with `-profile jic` for real ones.
 - **`OUT_OF_MEMORY` or `TIMEOUT`** on the cluster: Parabricks jobs move up the ladder automatically (Section 8), and other tasks are retried up to 2 times. A Parabricks sample that fails even on the top rung is listed in `results/pipeline_info/failed_samples.txt` while the rest of the run carries on; for other tasks, raise the matching option (`--merge_memory`, `--merge_time`, ...) and resume.
+- **`nextflow: command not found`** or **`ERROR: nextflow not found`:** activate the shared environment, `conda activate /jic/common/workflows/envs/nextflow` (Section 4).
+- **`PackagesNotFoundError: … nextflow`** when creating your own environment: conda's default solver can't see Nextflow through the JIC mirror. Use the pipeline's `scripts/install_nextflow_env.sh` (Section 4).
 - **Nextflow hangs at start-up:** `NXF_OFFLINE` isn't set (Section 4).
 - **A FASTQ path wasn't found:** a typo in the samplesheet. Fix it and run again.
 - **`Samplesheet check failed`:** the run lists the problems grouped by type (same file twice, lane-like sample IDs, same data in two files; see Section 6). Fix the samplesheet; nothing has been submitted yet.
@@ -329,11 +340,11 @@ Without gVCFs it is different. A plain per-sample VCF lists only the sample's va
 | Command | What it does |
 | --- | --- |
 | `ssh software23` | The only node with internet: for conda installs and container builds |
-| `conda activate nf-env` | Make `nextflow` available |
+| `conda activate /jic/common/workflows/envs/nextflow` | Make `nextflow` available (the shared environment) |
 | `export NXF_OFFLINE=true` | Stop Nextflow trying to reach the internet |
 | `PIPE=/jic/common/workflows/parabricks-germline-nf` | Path of the shared install |
 | `nextflow run $PIPE -profile test,stub -stub` | Dry run: check the setup in seconds |
-| `NF_CONDA_ENV=nf-env sbatch $PIPE/scripts/submit_slurm.sh -profile jic ...` | Launch a run (from your project folder) |
+| `sbatch $PIPE/scripts/submit_slurm.sh -profile jic ...` | Launch a run (from your project folder) |
 | `tail -f nextflow_<jobid>.out` | Follow progress |
 | `snoderes` | Free CPUs and memory on every node, e.g. whether a GPU node has room |
 | `cat work/<xx>/<hash>*/.command.err` | See why a task failed |
@@ -344,7 +355,7 @@ Without gVCFs it is different. A plain per-sample VCF lists only the sample's va
 
 Work through the following steps yourself to make sure everything sticks:
 
-- [ ] On `software23`, create the `nf-env` conda environment and check `nextflow -version`
+- [ ] Activate the shared environment (`conda activate /jic/common/workflows/envs/nextflow`) and check `nextflow -version`
 - [ ] Create a project folder in your scratch space and set `PIPE` in your `~/.bashrc`
 - [ ] Run the dry run (`-profile test,stub -stub`) in an `interactive` session and get all ✔
 - [ ] Submit the tiny GPU test with `$PIPE/scripts/submit_slurm.sh` and follow it with `tail -f`
