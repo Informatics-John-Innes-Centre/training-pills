@@ -72,7 +72,7 @@ params.yaml + sweep.yaml       what to try, e.g. 10 YOLO sizes
    └─ PLAN     (seconds)       checks settings, data and pretrained weights before anything is queued
        └─ TRAIN  (GPU jobs)    one Slurm GPU job per experiment, all in parallel, in a container
            └─ RECORD           each finished run becomes a named DVC experiment
-               └─ SUMMARY      a leaderboard: best experiment first
+               └─ SUMMARY      a leaderboard and an HTML report: best experiment first
 ```
 
 Template repository: `https://git.nbi.ac.uk/workflows/ai-classification-dvc-tracked`
@@ -338,6 +338,12 @@ dvc exp show
 
 The leaderboard for the latest sweep, best first, is in `nf-results/leaderboard.md`: one row per experiment, with its main scores and training time.
 
+Each sweep also writes `nf-results/report.html`, a one-page summary for people who don't use the command line: the ranking, every experiment's training curves, the best one in detail (confusion matrix and recall per class, or predicted against true counts), a short guide to the scores, and the commit behind each result. It is one self-contained file, so you can open it offline, email it, or show it in a meeting.
+
+To open it, make your project folder visible from your computer. In Windows File Explorer, map `\\jic-hpc-data\Group-Scratch\<your-username>` (macOS: Finder → Go → Connect to Server, `smb://jic-hpc-data/group-scratch/<your-username>`), browse to the project's `nf-results` folder and double-click `report.html`. Without a mapped drive, download it from **Files** in Open OnDemand. See the [JIC Network Storage](jic-network-storage) pill for mapping drives.
+
+To build a report for a different set of experiments, for example the best of several sweeps: `./scripts/report.sh --names <exp1> <exp2>` (or `--prefix <start of the names>`). It reads only git, so it takes seconds.
+
 > **Reading it like a scientist.** Look beyond the top row:
 >
 > - **Is the error systematic?** If `count_bias` is about as large as `count_mae`, the model errs in the same direction on almost every image: it consistently over- (or under-) counts. That's an offset, not noise, and the confidence threshold (`count_conf`, below) is the usual fix.
@@ -480,6 +486,8 @@ Fix the cause and run `sbatch submit.sh` again. Thanks to `-resume`, finished tr
 | `tail -f logs/vision-train-<jobid>.out` | Follow progress |
 | `dvc exp show` | Compare all experiments |
 | `cat nf-results/leaderboard.md` | Best experiment of the last sweep |
+| `nf-results/report.html` | The same as a page to open in a browser or share |
+| `./scripts/report.sh --names <exp1> <exp2>` | Report for a chosen set of experiments |
 | `dvc plots diff <exp1> <exp2> --open` | Compare training curves and results |
 | `dvc exp apply <name>` | Bring an experiment into your folder |
 | `dvc exp remove <name>` | Delete an experiment |
