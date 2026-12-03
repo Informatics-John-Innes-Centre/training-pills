@@ -103,7 +103,7 @@ dvc plots diff a b --open # compare two experiments' charts
 
 ## 4. One-time setup
 
-> **Internet access:** `software23` is the only node with internet access, and it **can't submit Slurm jobs**. Do everything that downloads (container, pretrained models) on `software23`, and submit runs from a login node.
+> **Where to run what:** `software23` is the only node with internet access, and it **can't submit Slurm jobs**, so use it **only to download**: the template, the container and the pretrained models. Do **everything else in an `interactive` session**: versioning with `dvc add`, checks, commits, the smoke test and submitting runs. `dvc add` reads every file, which is real work on a large image set, so keep it off the shared login nodes.
 
 **The environment comes first.** git, DVC and Nextflow all come from one conda environment; the training software lives in the container. Not every node has git, and where it is installed the version varies, so activate the environment before anything else: then every command below uses the same git, DVC and Nextflow on every node. A shared copy is ready, so there's nothing to install:
 
@@ -175,13 +175,15 @@ Building takes 10–20 minutes and needs about 20 GB free in `/tmp`. It builds i
 
 YOLO names run from `n` (nano, fastest) through `s`, `m`, `l` to `x` (largest, most accurate, slowest). For classification, any name from https://huggingface.co/timm works.
 
-Then version them, so each experiment records exactly which weights it started from:
+That's all `software23` is for, so leave it (`exit`). **Everything from here on runs in an `interactive` session.** Start one, activate the environment, and version the weights, so each experiment records exactly which weights it started from:
 
 ```bash
+interactive
+conda activate /jic/common/workflows/ai/envs/vision-dvc
+cd /jic/scratch/groups/<your-group>/<you>/my-project
 dvc add models/pretrained
 git add models/pretrained.dvc models/.gitignore
 git commit -m "Add pretrained weights"
-exit
 ```
 
 ## 5. Your images
@@ -264,7 +266,7 @@ bash submit.sh -profile jic,test
 ...
 ```
 
-The session has to stay open until the run finishes. For real sweeps, which take hours, submit from a **login node** (not `software23`) instead:
+The session has to stay open until the run finishes. For real sweeps, which take hours, submit the launcher with `sbatch` instead, from the same `interactive` session (not `software23`). The run then carries on after you close the session:
 
 ```bash
 cd /jic/scratch/groups/<your-group>/<you>/my-project
@@ -303,7 +305,7 @@ train.imgsz: [640, 1024]                    # x 2 image sizes = 6 experiments
 
 Any setting in `params.yaml` can go here, written as a dotted path (`train.epochs`, `count.conf`, …). For a single run of `params.yaml`, set the file to `{}`.
 
-**3. Launch** (from a login node):
+**3. Launch** (from your `interactive` session):
 
 ```bash
 sbatch submit.sh
@@ -394,7 +396,7 @@ This creates `models/trained/<experiment>/` holding the weights, the experiment'
 
 > **Why not `dvc exp apply`?** `apply` brings back *everything* the experiment was made with, including the code in `src/` as it was then. That's what you want for reproducing it, not for analysis with today's tools.
 
-**2. Run it on your images as a GPU job** (from a login node):
+**2. Run it on your images as a GPU job** (from your `interactive` session):
 
 ```bash
 sbatch scripts/predict.sh models/trained/<experiment> /path/to/new/images analysis/<name>.csv --save-images
@@ -443,7 +445,7 @@ Fix the cause and run `sbatch submit.sh` again. Thanks to `-resume`, finished tr
 - **`CondaSSLError … self-signed certificate`:** the HPC only reaches conda through the mirror set in `~/.condarc` (`repo.prefix.dev`). Don't use `conda.anaconda.org` URLs.
 - **`CUDA out of memory`:** lower `train.batch` or `train.imgsz`.
 - **`src/ or dvc.yaml changed since experiment…`:** you edited the code while a run was training. The experiment can't be recorded against code that didn't produce it. `git stash` your edits and resubmit: training is reused.
-- **`sbatch: command not found`:** you're on `software23`. Submit from a login node.
+- **`sbatch: command not found`:** you're on `software23`, which only downloads. Submit from an `interactive` session.
 - **`Authentication failed` on `git pull` or `git push`:** use a personal access token as the password (Section 4).
 - **`URL using bad/illegal format`:** the git remote mixes two styles. HTTPS uses a slash, `https://git.nbi.ac.uk/<group>/<repo>.git`; SSH uses a colon, `git@git.nbi.ac.uk:<group>/<repo>.git`. Fix it with `git remote set-url origin <correct URL>`.
 - **One model failed but the others finished:** a failed experiment is retried once and then skipped, so the rest of the sweep still completes. Its log is in the work directory listed in the head job's output.
@@ -464,7 +466,8 @@ Fix the cause and run `sbatch submit.sh` again. Thanks to `-resume`, finished tr
 
 | Command | What it does |
 | --- | --- |
-| `ssh software23` | The only node with internet: container, pretrained models |
+| `ssh software23` | The only node with internet: use it only to download (template, container, pretrained models) |
+| `interactive` | Where everything else happens: `dvc add`, checks, commits, smoke test, `sbatch` |
 | `conda activate /jic/common/workflows/ai/envs/vision-dvc` | The shared environment: git, DVC and Nextflow (first, before any git command) |
 | `./scripts/check_setup.sh` | Check the node, environment, git and container; prints the fix for each problem |
 | `./containers/build.sh` | Build your own training container, if the shared one doesn't suit (on `software23`) |
