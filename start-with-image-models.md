@@ -15,7 +15,7 @@ The repository is at the proof-of-concept stage. Adding images to a dataset take
 
 ## How a dataset gets in
 
-![Four steps: 1, describe it: what the labels mean and who owns them. 2, check it: broken photos, duplicates and clashing labels are fixed. 3, store it: each change becomes a new version. 4, share it: everyone at JIC can use it and add to it.](images/start-with-image-models/how-a-dataset-gets-in.svg)
+![Four steps: describe it: what the labels mean and who owns them. Check it: broken photos, duplicates and clashing labels are fixed. Store it: each change becomes a new version. Share it: everyone at JIC can use it and add to it.](images/start-with-image-models/how-a-dataset-gets-in.svg)
 
 ## Current datasets
 
