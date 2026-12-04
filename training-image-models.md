@@ -103,17 +103,17 @@ dvc plots diff a b --open # compare two experiments' charts
 
 ## 4. One-time setup
 
-> **Where to run what:** `software23` is the only node with internet access, and it **can't submit Slurm jobs**, so use it **only to download**: the template, the container and the pretrained models. Do **everything else in an `interactive` session**: versioning with `dvc add`, checks, commits, the smoke test and submitting runs. `dvc add` reads every file, which is real work on a large image set, so keep it off the shared login nodes.
+> **Where to run what:** `software23` is the only node with internet access, and it **can't submit Slurm jobs**, so use it **only to download from the internet**: the container and the pretrained models. Do **everything else in an `interactive` session**, including getting the template (git.nbi.ac.uk is reachable from there): versioning with `dvc add`, checks, commits, the smoke test and submitting runs. `dvc add` reads every file, which is real work on a large image set, so keep it off the shared login nodes.
 
 **The software comes first.** git and DVC come from the `version-control` module, and Nextflow (with Java) from the `nextflow` module; the training software lives in the container. Not every node has git, and where it is installed the version varies, so load the modules before anything else: then every command below uses the same git, DVC and Nextflow on every node. There's nothing to install:
 
 ```bash
-ssh software23
+interactive
 module load version-control nextflow
 git --version                                  # git now works
 ```
 
-Load them again in **every new session** (login node, `interactive`, `software23`) before running `git` or `dvc`; the template's scripts load them themselves. Nothing goes in your `~/.bashrc`.
+Load them again in **every new session** before running `git` or `dvc`; the template's scripts load them themselves. Nothing goes in your `~/.bashrc`. git and DVC from the module run in a Singularity image, which on `software23` can't see your project folders, so do your git work in `interactive`.
 
 **Git identity.** Saving experiments makes git commits, so git needs to know who you are (once per account):
 
@@ -161,9 +161,12 @@ Building takes 10–20 minutes and needs about 20 GB free in `/tmp`. It builds i
 
 > **Build it on `software23`, but don't run it there.** On `software23`, Singularity can't see your project folders (*"Not mounting current directory: user bind control is disabled"*). That's fine: training runs the container on the GPU nodes, and nothing else needs it on `software23`.
 
-**Pretrained models.** Download the models you want to compare. Compute nodes are offline, so this has to happen here. It's plain Python, from the `version-control` module, so nothing else is needed:
+**Pretrained models.** Download the models you want to compare. Compute nodes are offline, so this happens on `software23`. The script downloads to `/tmp` there and then copies the weights into your project:
 
 ```bash
+ssh software23
+module load version-control
+cd /jic/scratch/groups/<your-group>/<you>/my-project
 ./scripts/fetch_weights.sh --for tests/params.count.yaml tests/sweep.count.yaml   # the two small models the test uses
 ./scripts/fetch_weights.sh --for params.yaml sweep.yaml                           # every model your own setup uses
 ./scripts/fetch_weights.sh yolo11m convnext_tiny.fb_in22k_ft_in1k                 # or name them
@@ -173,7 +176,7 @@ Building takes 10–20 minutes and needs about 20 GB free in `/tmp`. It builds i
 
 YOLO names run from `n` (nano, fastest) through `s`, `m`, `l` to `x` (largest, most accurate, slowest). For classification, any name from https://huggingface.co/timm works.
 
-That's all `software23` is for, so leave it (`exit`). **Everything from here on runs in an `interactive` session.** Start one, load the modules, and version the weights, so each experiment records exactly which weights it started from:
+That's all `software23` is for, so leave it (`exit`). **Everything from here on runs in an `interactive` session.** Go back to yours (or start one), load the modules, and version the weights, so each experiment records exactly which weights it started from:
 
 ```bash
 interactive
@@ -470,7 +473,7 @@ Fix the cause and run `sbatch submit.sh` again. Thanks to `-resume`, finished tr
 
 | Command | What it does |
 | --- | --- |
-| `ssh software23` | The only node with internet: use it only to download (template, container, pretrained models) |
+| `ssh software23` | The only node with internet: use it only to download (container, pretrained models) |
 | `interactive` | Where everything else happens: `dvc add`, checks, commits, smoke test, `sbatch` |
 | `module load version-control nextflow` | git, DVC and Nextflow (first, before any git command) |
 | `./scripts/check_setup.sh` | Check the node, modules, git and container; prints the fix for each problem |
@@ -496,7 +499,7 @@ Fix the cause and run `sbatch submit.sh` again. Thanks to `-resume`, finished tr
 
 Work through the following steps yourself to make sure everything sticks:
 
-- [ ] On `software23`, load the modules, set your git name and email, clone the template and make it your own project (`template` + `origin` remotes)
+- [ ] In an `interactive` session, load the modules, set your git name and email, clone the template and make it your own project (`template` + `origin` remotes)
 - [ ] Run `./scripts/check_setup.sh` until it reports `Setup OK`
 - [ ] Check the shared container exists: `ls /jic/common/workflows/ai/containers/`
 - [ ] Fetch the test's models with `--for tests/params.count.yaml tests/sweep.count.yaml`, and version them with `dvc add models/pretrained`
