@@ -1,36 +1,43 @@
-# AI Image Models at JIC: Start Here
+# Image Datasets and Models at JIC: Start Here
 
-## What an image model can do for your research, and where to go next
+## A central repository for annotated images, and the models built from it
 
 **Time:** about 5 minutes
 **Level:** No experience needed. This page has no commands.
 
-If your work means looking at a lot of photos and writing down a number or a category for each one, a model can learn to do it from examples you have already labelled. It can count things (wheat heads in a plot, larvae on a leaf) or put images into categories (a disease score from 0 to 4). It does the repetitive part the same way every time; you still check how well it does before relying on it.
+Many groups at JIC hold collections of labelled images: disease scores, counts, growth stages. Today they sit in separate folders, often in a single copy, with the rules behind the labels in someone's head. We are bringing them into one repository, where each dataset has its labels, a short description and a full history of every change.
 
-## Where this is going
+Everyone at JIC can see which datasets exist and what they contain. The images can only be opened by the groups given access through Active Directory, which Research Computing manages. Models are trained from these datasets and can then count or score new images for you; each model records exactly which version of the images it learned from.
 
-We are building a central image repository for JIC. Everyone will be able to see which datasets exist and who to ask about them, but the images stay with the group that owns them unless that group shares them or makes them public. Models are then built from those datasets. A searchable catalogue is coming; for now, ask Informatics.
+The repository is at the proof-of-concept stage. For now, ask Informatics about putting a dataset in.
 
-## What we have tried so far
+## How a dataset gets in
 
-We built models from four datasets that groups already had.
+1. **Describe it.** What the images show, what each label means, who owns them, which photos belong together.
+2. **Check it.** Unreadable files, duplicates and photos with two different labels are found and resolved first.
+3. **Store it.** The dataset gets its first version. New images later become new versions, so earlier results stay explainable.
+4. **Decide who can open it.** The owning group decides, and Research Computing gives access.
 
-- **Pea disease scores.** 1,306 photos scored 0 to 4. The best model is exactly right or one step off on 91% of test photos, but it never gives score 1, which has only 82 examples.
-- **Wheat disease.** 10,698 photos of 15 diseases, after removing 2,790 duplicates and 666 photos filed under two diseases. The model gets 79% right, but calls most healthy plants yellow rust: all its yellow rust photos came from one source, and so did the healthy test photos.
-- **Wheat heads.** 6,515 field photos. The best model miscounts by about 10 heads per photo (out of about 49) on photos from sites it never saw, against about 3 on photos like its training set.
-- **Flea beetle larvae.** 266 images, about 47 larvae each. The best model is off by less than one larva per image.
+## Four example datasets
 
-Two lessons: most of the work is in the data, and a model needs checking on photos from any new site, camera or set-up before you trust it.
+We tried this with four datasets that groups already had, and trained a model on each.
+
+- **Pea disease scores.** 1,306 photos of 85 lines, scored 0 to 4. The scoring rules (controls count as 0, missing scores left out) were only in the contributor's head until we wrote them down. The model gets 91% of photos right or one step off, but never gives score 1, which has only 82 photos: the dataset needs more score 1 plants.
+- **Wheat disease.** 10,698 photos of 15 diseases and pests. Of the 14,154 we started with, 2,790 were duplicates and 666 were filed under two diseases. The model names 79% correctly, but calls most healthy plants yellow rust, because all the yellow rust photos came from one collection. A dataset should record where each photo came from.
+- **Wheat heads.** 6,515 field photos with 275,371 heads marked. The model is off by about 10 heads in 49 on photos from other sites, against 3 on photos like its training set. Adding labelled photos from new sites is what improves it.
+- **Flea beetle larvae.** 266 images with 9,757 larvae marked at three stages. The labels needed converting and the stage order working out. The model is off by less than one larva in 47.
+
+The lesson from all four: most of the work is in the data, and a good, versioned dataset outlasts any one model. The [Image Datasets page](https://informatics.jic.ac.uk/ai-image-models/) has the model report for each.
 
 ## What do you want to do?
 
-- Add your latest photos to an existing dataset: [Add Images to a Dataset](add-images-to-a-dataset)
-- Count or score new photos with a model that exists: [Count or Score New Images](count-or-score-new-images)
-- Start something new with your own images: [Describe a New Image Dataset](describe-a-new-image-dataset)
-- Understand a results report: [Read Model Results](read-model-results)
+- Bring a new set of labelled images: [Describe a New Image Dataset](describe-a-new-image-dataset)
+- Add your latest photos to a dataset: [Add Images to a Dataset](add-images-to-a-dataset)
+- Count or score new photos with an existing model: [Count or Score New Images](count-or-score-new-images)
+- Understand a model report: [Read Model Results](read-model-results)
 - Train and compare models yourself (needs HPC experience): [Training Image Models](training-image-models)
 
-You don't need to use the command line for any of the first four. Send your images, or the report, to the person who looks after the project, or to us, and we'll run the commands with you.
+You don't need the command line for any of the first four. Send your images or questions to us and we'll go through it with you.
 
 ## Getting help
 
