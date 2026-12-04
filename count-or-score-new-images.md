@@ -8,7 +8,7 @@
 From an `interactive` session, in the project folder:
 
 ```bash
-conda activate /jic/common/workflows/ai/envs/vision-dvc
+module load version-control
 cd /path/to/the/project
 ls models/trained/
 sbatch scripts/predict.sh models/trained/<model> /path/to/new/photos analysis/trial_2026.csv --save-images
