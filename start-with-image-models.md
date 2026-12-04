@@ -24,7 +24,7 @@ The repository is at the proof-of-concept stage. Adding images to a dataset take
 
 We tried this with four datasets that groups already had, and trained a model on each.
 
-- **Pea disease scores.** 1,306 photos of 85 lines, scored 0 to 4. The scoring rules (controls count as 0, missing scores left out) were only in the contributor's head until we wrote them down. The model gets 91% of photos right or one step off, but never gives score 1, which has only 82 photos: the dataset needs more score 1 plants.
+- **Pea disease scores.** 1,306 photos of 85 lines, scored 0 to 4. The scoring rules (controls count as 0, missing scores left out) were only in the contributor's head until we wrote them down. The model gets 98% of photos right or one step off, but never gives the two rarest scores, 1 (82 photos) and 4 (62 photos): the dataset needs more of those plants.
 - **Wheat disease.** 10,698 photos of 15 diseases and pests. Of the 14,154 we started with, 2,790 were duplicates and 666 were filed under two diseases. The model names 79% correctly, but calls most healthy plants yellow rust, because all the yellow rust photos came from one collection. A dataset should record where each photo came from.
 - **Wheat heads.** 6,515 field photos with 275,371 heads marked. The model is off by about 10 heads in 49 on photos from other sites, against 3 on photos like its training set. Adding labelled photos from new sites is what improves it.
 - **Flea beetle larvae.** 266 images with 9,757 larvae marked at three stages. The labels needed converting and the stage order working out. The model is off by less than one larva in 47.
