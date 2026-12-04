@@ -7,7 +7,10 @@ Getting Started:
 
 AI Image Models:
   - start-with-image-models
+  - describe-a-new-image-dataset
   - add-images-to-a-dataset
+  - count-or-score-new-images
+  - read-model-results
   - training-image-models
 
 Linux & Command Line:

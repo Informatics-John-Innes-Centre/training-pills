@@ -58,9 +58,9 @@ Most problems we met came from the gap between the first two roles: rules that l
 | I want to... | Read | You need |
 | --- | --- | --- |
 | Add my latest images to a dataset that already has a model | [Add Images to a Dataset](add-images-to-a-dataset) | A folder of images (and labels, for counting). About 10 minutes. |
-| Count or score new images with an existing model | Count or Score New Images (in preparation) | A folder of images. |
-| Start a model for a new question or dataset | Describe a New Image Dataset (in preparation) | Your images and an hour to describe them. |
-| Understand a results report | Read Model Results (in preparation) | The report. |
+| Count or score new images with an existing model | [Count or Score New Images](count-or-score-new-images) | A folder of images. |
+| Start a model for a new question or dataset | [Describe a New Image Dataset](describe-a-new-image-dataset) | Your images and an hour to describe them. |
+| Understand a results report | [Read Model Results](read-model-results) | The report. |
 | Train and compare models myself | [Training Image Models](training-image-models) | HPC experience: the model builder's reference. |
 
 Each pill starts with the one thing to do, and keeps the detail underneath for when you need it.
