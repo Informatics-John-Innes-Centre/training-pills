@@ -7,7 +7,7 @@
 
 Many groups at JIC hold collections of labelled images: disease scores, counts, growth stages. Today they sit in separate folders, often in a single copy, with the rules behind the labels in someone's head. We are bringing them into one repository, where each dataset has its labels, a short description and a full history of every change.
 
-Everyone at JIC can see which datasets exist and what they contain. The images can only be opened by the groups given access through Active Directory, which Research Computing manages. Models are trained from these datasets and can then count or score new images for you; each model records exactly which version of the images it learned from.
+Everyone at JIC can see the datasets and use them, so the repository is for images that can be shared within JIC. The group that owns a dataset is the one that adds new images. Models are trained from these datasets and can then count or score new images for you; each model records exactly which version of the images it learned from.
 
 The repository is at the proof-of-concept stage. For now, ask Informatics about putting a dataset in.
 
@@ -16,7 +16,7 @@ The repository is at the proof-of-concept stage. For now, ask Informatics about 
 1. **Describe it.** What the images show, what each label means, who owns them, which photos belong together.
 2. **Check it.** Unreadable files, duplicates and photos with two different labels are found and resolved first.
 3. **Store it.** The dataset gets its first version. New images later become new versions, so earlier results stay explainable.
-4. **Decide who can open it.** The owning group decides, and Research Computing gives access.
+4. **Share it.** Everyone at JIC can find it and build on it. The owning group keeps adding images as new versions.
 
 ## Four example datasets
 
