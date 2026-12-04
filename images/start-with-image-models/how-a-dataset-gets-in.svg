@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 132" width="960" height="132" font-family="system-ui,-apple-system,Segoe UI,sans-serif" role="img">
+<title>How a dataset gets in: describe it, check it, store it, share it</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8892a4"/></marker></defs>
+<rect x="0.0" y="8" width="204" height="116" rx="10" fill="#1c2333" stroke="#4f8ef7" stroke-width="1.5"/>
+<text x="18.0" y="38" font-size="13" font-weight="700" fill="#4f8ef7">1</text>
+<text x="18.0" y="60" font-size="16" font-weight="600" fill="#ffffff">Describe it</text>
+<text x="18.0" y="86" font-size="13" fill="#c9d1e0">What the labels mean</text>
+<text x="18.0" y="105" font-size="13" fill="#c9d1e0">and who owns them</text>
+<line x1="210.0" y1="66.0" x2="244.0" y2="66.0" stroke="#8892a4" stroke-width="2" marker-end="url(#a)"/>
+<rect x="252.0" y="8" width="204" height="116" rx="10" fill="#1c2333" stroke="#4f8ef7" stroke-width="1.5"/>
+<text x="270.0" y="38" font-size="13" font-weight="700" fill="#4f8ef7">2</text>
+<text x="270.0" y="60" font-size="16" font-weight="600" fill="#ffffff">Check it</text>
+<text x="270.0" y="86" font-size="13" fill="#c9d1e0">Broken photos, duplicates</text>
+<text x="270.0" y="105" font-size="13" fill="#c9d1e0">and clashing labels fixed</text>
+<line x1="462.0" y1="66.0" x2="496.0" y2="66.0" stroke="#8892a4" stroke-width="2" marker-end="url(#a)"/>
+<rect x="504.0" y="8" width="204" height="116" rx="10" fill="#1c2333" stroke="#4f8ef7" stroke-width="1.5"/>
+<text x="522.0" y="38" font-size="13" font-weight="700" fill="#4f8ef7">3</text>
+<text x="522.0" y="60" font-size="16" font-weight="600" fill="#ffffff">Store it</text>
+<text x="522.0" y="86" font-size="13" fill="#c9d1e0">Each change becomes</text>
+<text x="522.0" y="105" font-size="13" fill="#c9d1e0">a new version</text>
+<line x1="714.0" y1="66.0" x2="748.0" y2="66.0" stroke="#8892a4" stroke-width="2" marker-end="url(#a)"/>
+<rect x="756.0" y="8" width="204" height="116" rx="10" fill="#1c2333" stroke="#4f8ef7" stroke-width="1.5"/>
+<text x="774.0" y="38" font-size="13" font-weight="700" fill="#4f8ef7">4</text>
+<text x="774.0" y="60" font-size="16" font-weight="600" fill="#ffffff">Share it</text>
+<text x="774.0" y="86" font-size="13" fill="#c9d1e0">Everyone at JIC can</text>
+<text x="774.0" y="105" font-size="13" fill="#c9d1e0">use it and add to it</text>
+</svg>
