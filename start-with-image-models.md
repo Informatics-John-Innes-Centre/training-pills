@@ -35,9 +35,9 @@ These were built at JIC from data that groups already had, to test the whole rou
 | Study | Images | Task | What we learned |
 | --- | --- | --- | --- |
 | **Pea disease scores** (Apha) | 1,306 photos, 0 to 4 scores | Classification | Six models compared. The best gets 91% of test photos exactly right or one step off. Score 1 has only 82 example photos, and the model never gives it: more photos of score 1 plants would help most. |
-| **Wheat disease** | 10,698 photos, 15 diseases | Classification | The original collection had 2,790 duplicate photos and 666 photos filed under two different diseases. Checking the data before training found them. |
-| **Wheat heads** | 6,515 field photos, 275,371 heads | Counting | <!-- TODO: count error once the sweep finishes --> Results to come. |
-| **Flea beetle larvae** | 266 microscope images, 9,757 larvae | Counting, 3 stages | <!-- TODO: count error per stage once the sweep finishes --> Results to come. |
+| **Wheat disease** | 10,698 photos, 15 diseases | Classification | The original collection had 2,790 duplicate photos and 666 photos filed under two different diseases. Checking the data before training found them. The best model gets 79% of test photos right, but calls 43 of the 50 healthy test photos yellow rust. Every yellow rust training photo came from one source (all 256 by 256 pixels), and all the healthy test photos appear to come from that same source, so the model partly learned the source instead of the disease. |
+| **Wheat heads** | 6,515 field photos, 275,371 heads | Counting | Three models compared. Test photos have about 49 heads each. The best model is off by about 10 heads per photo (20%) and usually counts too few, while on the validation photos it was off by only 3. The test photos come from other sites than the training photos: a model that works in one field needs checking before it is trusted in another. |
+| **Flea beetle larvae** | 266 microscope images, 9,757 larvae | Counting, 3 stages | Four models compared. Images have about 47 larvae each, and the best model is off by less than one larva per image (1.4%): about 0.5 for L1, 0.7 for L2 and 0.15 for L3. Larger images did not help. |
 
 Each study has a one-page report: the models compared, how each one trained, where the best one goes wrong, and how to read the scores.
 
@@ -77,6 +77,8 @@ Each pill starts with the one thing to do, and keeps the detail underneath for w
 - Predictions for your new images, as a spreadsheet
 
 **What it can't do:** a model can't be more consistent than its labels. If two people would score the same photo differently, the model will be unsure there too. The report shows where this happens.
+
+A model also can't be trusted on photos unlike the ones it learned from: a new site, camera, microscope or lighting set-up. Both wheat studies above show this. When you add images, add some of every category from every source, and test on photos from the new source before relying on it.
 
 ## 6. Getting help
 
