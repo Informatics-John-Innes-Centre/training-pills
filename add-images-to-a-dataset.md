@@ -24,16 +24,68 @@ Done: 5 image(s) added, new data version recorded as commit b30f305.
 
 `imgds show pea-disease-scores` shows the dataset's description, its numbers and who added what. Only add images that can be shared with everyone at JIC.
 
-## Try it first: the demo
+## Try it first: a practice run
 
-To see the whole thing without touching any real dataset, run the demo. It makes a small practice dataset in `/tmp`, adds a folder of photos that includes a broken file and a photo with the wrong label (the checks stop it and nothing changes), fixes the folder, adds the photos as a new version and shows the history:
+This takes about ten minutes, in a practice store of your own: the real datasets are not touched. The practice photos are small copies of pea disease photos, scored 0 to 4. From an `interactive` session:
 
 ```bash
 module load image-datasets
-/jic/common/image-datasets/tools/demo/run_demo.sh
+export IMAGE_DATASETS=/tmp/$USER/practice-store      # imgds now works in your practice store
+mkdir -p $IMAGE_DATASETS
+cp -r /jic/common/image-datasets/demo-photos/new_photos /tmp/$USER/new_photos
 ```
 
-It pauses between steps, so it also works for showing colleagues. It takes a couple of minutes. Remove the practice folder afterwards, as it tells you at the end.
+**1. Make a small dataset** from 15 photos, five each of scores 0, 2 and 4:
+
+```bash
+imgds new practice-pea /jic/common/image-datasets/demo-photos/starter --task classify --title "Practice: pea scores"
+imgds list
+```
+
+It asks you to fill in `DATASET.md`; for practice you can skip that.
+
+**2. Add new photos.** `/tmp/$USER/new_photos` has seven photos of score 2. Look at them with `ls`, then add them:
+
+```bash
+imgds add practice-pea /tmp/$USER/new_photos --class score_2 --note "my first photos"
+```
+
+Three of the photos have something wrong, as often happens:
+
+```text
+  skip: Ambassador-Ae2.jpg: already in the dataset as score_2/Ambassador-Ae2.jpg, left out
+
+2 problem(s); nothing has been changed:
+  - Ambassador-C2b.jpg: already in the dataset as score_0/Ambassador-C2.jpg, under another class (label conflict)
+  - JI0074-Ae2_001.jpg: JPEG is cut short (incomplete copy or download)
+```
+
+The first is harmless: a photo that is already there is left out. The other two stop everything. One photo is filed as score 0 in the dataset but you say score 2, so one label is wrong; the other is a broken copy. Check with `imgds list` that nothing changed.
+
+**3. Fix the folder and add again.** Here, remove the two problem photos (with real photos you would check the label or copy the file again), then run the same command:
+
+```bash
+rm /tmp/$USER/new_photos/Ambassador-C2b.jpg /tmp/$USER/new_photos/JI0074-Ae2_001.jpg
+imgds add practice-pea /tmp/$USER/new_photos --class score_2 --note "my first photos"
+```
+
+It lists the four photos it will add and asks `Add them? [y/N]`. Type `y`.
+
+**4. Look at the result:**
+
+```bash
+imgds list                  # 19 images now
+imgds show practice-pea     # the description, the numbers and the history
+```
+
+The history has two versions: the dataset as it started, and your addition, with your name and your note.
+
+**Clean up** when you're done, and point `imgds` back at the real datasets:
+
+```bash
+rm -rf /tmp/$USER/practice-store /tmp/$USER/new_photos
+export IMAGE_DATASETS=/jic/common/image-datasets     # or start a new session
+```
 
 ## Photos for a model project
 
