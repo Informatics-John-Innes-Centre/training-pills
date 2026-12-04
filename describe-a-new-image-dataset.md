@@ -23,7 +23,7 @@ Where are the labels? (folder names, a spreadsheet, an annotation tool)
 Any special cases? (controls, NA, damaged samples, photos to leave out)
 Are there several photos of the same plant, plot or line? How can we tell from the name?
 Which photos would make a fair test of the model?
-Who owns the images, and who can see them?
+Who owns the images? Can everyone at JIC see them?
 Who should we ask when something is unclear?
 ```
 
