@@ -24,17 +24,20 @@ Done: 5 image(s) added, new data version recorded as commit b30f305.
 
 `imgds show pea-disease-scores` shows the dataset's description, its numbers and who added what. Only add images that can be shared with everyone at JIC.
 
-## Adding photos to a model project
+## Try it first: the demo
 
-A project made from the training template has the same command, run inside the project:
+To see the whole thing without touching any real dataset, run the demo. It makes a small practice dataset in `/tmp`, adds a folder of photos that includes a broken file and a photo with the wrong label (the checks stop it and nothing changes), fixes the folder, adds the photos as a new version and shows the history:
 
 ```bash
-conda activate /jic/common/workflows/ai/envs/vision-dvc
-cd /path/to/the/project
-./scripts/add_images.sh ~/new_photos --class score_2 --note "trial 2026, plot 4"
+module load image-datasets
+/jic/common/image-datasets/tools/demo/run_demo.sh
 ```
 
-The next models trained in the project will use them. If the project takes its images from the central repository, the script stops and tells you to add them there; the project then picks up the new version with `dvc update`.
+It pauses between steps, so it also works for showing colleagues. It takes a couple of minutes. Remove the practice folder afterwards, as it tells you at the end.
+
+## Photos for a model project
+
+New photos go into the dataset, not into the model project. A project that uses the dataset brings in the new version with `dvc update` (see [Training Image Models](training-image-models)); if you try to add photos to the project directly, its script stops and tells you where they go.
 
 ## Other folder layouts
 
@@ -55,7 +58,6 @@ The test photos stay as they were (new photos go into training, or take their ow
 ## If it stops
 
 - "imgds: command not found": run `module load image-datasets` first, in each new session.
-- "A sweep of this project is queued or running" (model projects): wait until `squeue --me` no longer shows it.
 - "Not a class in this dataset": check the spelling, or add `--new-class` if it really is a new category.
 - "JPEG is cut short": the copy didn't finish; copy that file again.
 - "already in the dataset ... under another class": one of the two labels is wrong. Tell the dataset's contact (`imgds show <dataset>`).

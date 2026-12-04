@@ -9,7 +9,7 @@ Many groups at JIC hold collections of labelled images: disease scores, counts, 
 
 Everyone at JIC can see the datasets, use them and add images to them, so the repository is for images that can be shared within JIC. Each dataset names its owner and who to ask about it. Models are trained from these datasets and can then count or score new images for you; each model records exactly which version of the images it learned from.
 
-The repository is at the proof-of-concept stage. Adding images to a dataset takes one command on the HPC ([Add Images to a Dataset](add-images-to-a-dataset)); for a new dataset, talk to Informatics first.
+The repository is at the proof-of-concept stage. Adding images to a dataset takes one command on the HPC, and a short demo shows how ([Add Images to a Dataset](add-images-to-a-dataset)). For a new dataset, talk to Informatics first.
 
 ## How a dataset gets in
 
