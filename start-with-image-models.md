@@ -18,7 +18,7 @@ The repository is at the proof-of-concept stage. Adding images to a dataset take
 3. **Store it.** The dataset gets its first version. New images later become new versions, so earlier results stay explainable.
 4. **Share it.** Everyone at JIC can find it, build on it and add their own images as new versions.
 
-## Four example datasets
+## Current datasets
 
 We tried this with four datasets that groups already had, and trained a model on each.
 
