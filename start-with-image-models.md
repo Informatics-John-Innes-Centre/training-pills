@@ -28,6 +28,16 @@ We tried this with four datasets that groups already had, and trained a model on
 
 The lesson from all four: most of the work is in the data, and a good, versioned dataset outlasts any one model. The [Image Datasets page](https://informatics.jic.ac.uk/ai-image-models/) has the model report for each.
 
+## Your own photos: who sees them
+
+There are three ways to start, depending on who should see the photos.
+
+- **Everyone at JIC.** The photos become a dataset in the central repository, where others can use them and add to them. We train and compare the first models and send you the report. Start with [Describe a New Image Dataset](describe-a-new-image-dataset).
+- **Only you and Informatics, for now.** For unpublished data. We work with you on the photos and the models, and once the results are published the photos can go into the repository with their history. Email us to start.
+- **Only you.** You train the models yourself with the training template on the HPC. This needs some command-line experience: see [Training Image Models](training-image-models).
+
+Only photos that can be shared within JIC go in the repository.
+
 ## What do you want to do?
 
 - Bring a new set of labelled images: [Describe a New Image Dataset](describe-a-new-image-dataset)
