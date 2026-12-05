@@ -15,7 +15,7 @@ Your photos are split three ways. The model learns from the training photos; the
 
 For counting, the main number is the count error: how many objects the model miscounts per photo, on average. Our flea beetle model is off by 0.7 larvae on photos with about 47. The report also shows whether it tends to count too few or too many.
 
-For classification, the main number is F1, which gives every category equal weight however many photos it has. Accuracy, the share of photos given the right category, is shown too. For scores, the report also shows how often the model is right or one step off; for our pea disease model that is 91%.
+For classification, the main number is F1, which gives every category equal weight however many photos it has. Accuracy, the share of photos given the right category, is shown too. For scores, the report also shows how often the model is right or one step off; for our pea disease model that is 98%.
 
 ## Where it goes wrong
 
@@ -25,7 +25,7 @@ This matters more than the main number. For classification, look at the confusio
 
 From our first four studies:
 
-- Accuracy much higher than F1 means a small category is being ignored. Our pea model has 71% accuracy but never gives score 1.
+- Accuracy much higher than F1 means a small category is being ignored. Our pea model has 82% accuracy, but an F1 of only 0.49: it never gives score 1 or score 4, the two rarest.
 - One category mostly sent to one wrong answer often means its photos differ in some way other than the biology. Our wheat disease model called 43 of 50 healthy plants yellow rust because of where the photos came from.
 - A model that did much better on validation than on test doesn't carry over to new photos. Our wheat heads model was off by 3 heads on validation and 10 on test.
 - Models within a few percent of each other are a tie, especially with few test photos. Pick the smaller, faster one.

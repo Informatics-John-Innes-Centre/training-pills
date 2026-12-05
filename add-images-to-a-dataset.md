@@ -22,7 +22,7 @@ Add them? [y/N] y
 Done: 5 image(s) added, new data version recorded as commit b30f305.
 ```
 
-`imgds show pea-disease-scores` shows the dataset's description, its numbers and who added what. Only add images that can be shared with everyone at JIC.
+`imgds show pea-disease-scores` shows the dataset's description, its numbers, and who added what and why. Only add images that can be shared with everyone at JIC.
 
 ## Try it first: a practice run
 
@@ -89,13 +89,13 @@ export IMAGE_DATASETS=/jic/common/image-datasets     # or start a new session
 
 ## Photos for a model project
 
-New photos go into the dataset, not into the model project. A project that uses the dataset brings in the new version with `dvc update` (see [Training Image Models](training-image-models)); if you try to add photos to the project directly, its script stops and tells you where they go.
+New photos go into the dataset, not into the model project. A project that uses the dataset brings in the new version with `dvc update data/<dataset>.dvc`, commits it and trains again (see *Your images* in [Training Image Models](training-image-models)). If you try to add photos to the project directly, its script stops and tells you where they go.
 
 ## Other folder layouts
 
 If your folder already has one subfolder per category (`new_photos/score_1/`, `new_photos/score_2/` ...), leave out `--class`. Category names must match the dataset's exactly; the command lists them if one doesn't.
 
-For counting projects, every photo needs its label file from the annotation tool (`photo1.jpg` and `photo1.txt`), either side by side or in `images/` and `labels/` subfolders. A photo without labels would teach the model it contains nothing, so the script won't take it.
+For counting projects, every photo needs its label file from the annotation tool (`photo1.jpg` and `photo1.txt`), either side by side or in `images/` and `labels/` subfolders. A photo without labels would teach the model it contains nothing, so the script won't take it. New counting photos go into the training images; add `--split val` or `--split test` to put them elsewhere, for example photos from a new site kept back to test on.
 
 ## What gets checked
 

@@ -161,7 +161,7 @@ Building takes 10–20 minutes and needs about 20 GB free in `/tmp`. It builds i
 
 > **Build it on `software23`, but don't run it there.** On `software23`, Singularity can't see your project folders (*"Not mounting current directory: user bind control is disabled"*). That's fine: training runs the container on the GPU nodes, and nothing else needs it on `software23`.
 
-**Pretrained models.** Download the models you want to compare. Compute nodes are offline, so this happens on `software23`. The script downloads to `/tmp` there and then copies the weights into your project:
+**Pretrained models.** Download the models you want to compare. Compute nodes are offline, so this happens on `software23`. Connect to it from a login node, the one you reach when you first log in: `software23` refuses connections from `interactive` sessions. The script downloads to `/tmp` there and then copies the weights into your project:
 
 ```bash
 ssh software23
@@ -172,7 +172,7 @@ cd /jic/scratch/groups/<your-group>/<you>/my-project
 ./scripts/fetch_weights.sh yolo11m convnext_tiny.fb_in22k_ft_in1k                 # or name them
 ```
 
-`--for` reads the model names from a `params.yaml` and `sweep.yaml`, so you never miss one. Models already downloaded are skipped.
+`--for` reads the model names from a `params.yaml` and `sweep.yaml`, so you never miss one. Models already downloaded are skipped. It first prints several lines like *"WARNING: Ignoring /jic bind mount: user bind control disabled"*: these are expected on `software23` and do no harm.
 
 YOLO names run from `n` (nano, fastest) through `s`, `m`, `l` to `x` (largest, most accurate, slowest). For classification, any name from https://huggingface.co/timm works.
 
@@ -218,7 +218,21 @@ Annotation tools such as CVAT, Label Studio and Roboflow export this "YOLO" form
 
 If you've already split them yourself, use `train/<class>/`, `val/<class>/` and `test/<class>/` instead.
 
-**Connect them to the project**, in one of two ways:
+**Connect them to the project**, in one of three ways:
+
+- **From the central image store.** If your images are a dataset in `/jic/common/image-datasets` (see [Add Images to a Dataset](add-images-to-a-dataset)), import it. The project records exactly which version of the dataset it uses:
+
+  ```bash
+  mkdir -p data && dvc import /jic/common/image-datasets/pea-disease-scores images -o data/pea-disease-scores
+  git add data/pea-disease-scores.dvc data/.gitignore && git commit -m "Images from the central store"
+  ```
+
+  and set `data.path: data/pea-disease-scores`. New photos go into the dataset (`imgds add`), not the project. When someone has added photos, bring them in and train again:
+
+  ```bash
+  dvc update data/pea-disease-scores.dvc
+  git add data/pea-disease-scores.dvc && git commit -m "Newest version of the dataset"
+  ```
 
 - **Point to them.** Set `data.path` in `params.yaml` to the folder, wherever it is on the cluster. Nothing is copied. Every experiment records a fingerprint of the folder, so you can tell if it changed between experiments, but an older version can't be brought back if you edit the images.
 - **Version them in the project.** Each version is kept and can be restored, at the cost of the disk space of a copy:
@@ -335,7 +349,10 @@ Useful options:
 
 ```bash
 dvc exp show
+dvc exp show -A      # also experiments made before your last commit
 ```
+
+`dvc exp show` lists the experiments of your current commit. After you commit something, such as a new version of the images, earlier experiments seem to disappear; `-A` shows them all.
 
 The leaderboard for the latest sweep, best first, is in `nf-results/leaderboard.md`: one row per experiment, with its main scores and training time.
 
