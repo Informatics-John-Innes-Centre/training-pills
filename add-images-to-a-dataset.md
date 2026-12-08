@@ -5,7 +5,7 @@
 **Time:** about 10 minutes, plus copying time for large batches
 **Level:** Beginner. You need an HPC account.
 
-Anyone at JIC can add images to any dataset in the repository (`/jic/common/image-datasets`). Put the new photos in a folder of their own on the HPC storage. Then, from an `interactive` session:
+Anyone at JIC can add images to any dataset in the repository (`/jic/research-projects/image-datasets`). Put the new photos in a folder of their own on the HPC storage. Then, from an `interactive` session:
 
 ```bash
 module load image-datasets
@@ -32,13 +32,13 @@ This takes about ten minutes, in a practice store of your own: the real datasets
 module load image-datasets
 export IMAGE_DATASETS=/tmp/$USER/practice-store      # imgds now works in your practice store
 mkdir -p $IMAGE_DATASETS
-cp -r /jic/common/image-datasets/demo-photos/new_photos /tmp/$USER/new_photos
+cp -r /jic/research-projects/image-datasets/demo-photos/new_photos /tmp/$USER/new_photos
 ```
 
 **1. Make a small dataset** from 15 photos, five each of scores 0, 2 and 4:
 
 ```bash
-imgds new practice-pea /jic/common/image-datasets/demo-photos/starter --task classify --title "Practice: pea scores"
+imgds new practice-pea /jic/research-projects/image-datasets/demo-photos/starter --task classify --title "Practice: pea scores"
 imgds list
 ```
 
@@ -84,7 +84,7 @@ The history has two versions: the dataset as it started, and your addition, with
 
 ```bash
 rm -rf /tmp/$USER/practice-store /tmp/$USER/new_photos
-export IMAGE_DATASETS=/jic/common/image-datasets     # or start a new session
+export IMAGE_DATASETS=/jic/research-projects/image-datasets     # or start a new session
 ```
 
 ## Photos for a model project

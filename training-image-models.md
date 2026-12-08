@@ -220,10 +220,10 @@ If you've already split them yourself, use `train/<class>/`, `val/<class>/` and 
 
 **Connect them to the project**, in one of three ways:
 
-- **From the central image store.** If your images are a dataset in `/jic/common/image-datasets` (see [Add Images to a Dataset](add-images-to-a-dataset)), import it. The project records exactly which version of the dataset it uses:
+- **From the central image store.** If your images are a dataset in `/jic/research-projects/image-datasets` (see [Add Images to a Dataset](add-images-to-a-dataset)), import it. The project records exactly which version of the dataset it uses:
 
   ```bash
-  mkdir -p data && dvc import /jic/common/image-datasets/pea-disease-scores images -o data/pea-disease-scores
+  mkdir -p data && dvc import /jic/research-projects/image-datasets/pea-disease-scores images -o data/pea-disease-scores
   git add data/pea-disease-scores.dvc data/.gitignore && git commit -m "Images from the central store"
   ```
 
