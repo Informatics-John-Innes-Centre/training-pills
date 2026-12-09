@@ -465,6 +465,13 @@ Fix the cause and run `sbatch submit.sh` again. Thanks to `-resume`, finished tr
 
 - **Not sure what's wrong with the setup:** run `./scripts/check_setup.sh`. It lists each problem with the command that fixes it.
 - **`git: command not found`:** load the modules: `module load version-control nextflow`.
+- **`is not owned by current user`** (from dvc) or **`detected dubious ownership`** (from git): the project folder belongs to a colleague, and git and DVC only work in someone else's repository once you trust it. Do this once per shared project, from inside its folder:
+
+  ```bash
+  git config --global --add safe.directory "$(pwd -P)"
+  ```
+
+  It goes in your own `~/.gitconfig`, which both git and DVC read. DVC needs the exact folder (git also accepts a path ending in `/*` for everything below it, but DVC doesn't), so add each shared project separately. Projects in the central image store are already trusted. Only trust folders of people you work with: a trusted repository's settings can run commands as you.
 - **`WARNING: File mode (700) on …/.singularity/remote.yaml needs to be 600`** before every git or dvc command: run `chmod 600 ~/.singularity/remote.yaml` once.
 - **`CUDA out of memory`:** lower `train.batch` or `train.imgsz`.
 - **`src/ or dvc.yaml changed since experiment…`:** you edited the code while a run was training. The experiment can't be recorded against code that didn't produce it. `git stash` your edits and resubmit: training is reused.
