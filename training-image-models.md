@@ -328,6 +328,8 @@ sbatch submit.sh
 
 `submit.sh` runs Nextflow as a small, long-running **head job** on `jic-long`. It loads the modules, works offline and always adds `-resume`. The head job submits one GPU job per experiment to `jic-gpu`.
 
+The head job asks for **2 days**, enough for most sweeps. Asking for much longer makes it wait in the queue: with 7 days, Slurm once estimated a wait of more than a day before it would even start. For a big sweep, ask for more when you submit, for example `sbatch -t 4-00:00:00 submit.sh`. If the time runs out anyway, submit the same command again: `-resume` reuses every training job that finished.
+
 **Starting points.** `examples/count/` and `examples/classify/` each hold a `params.yaml` and a `sweep.yaml` with sensible settings and a model comparison. Copy the pair for your task to the project root and edit it:
 
 ```bash
