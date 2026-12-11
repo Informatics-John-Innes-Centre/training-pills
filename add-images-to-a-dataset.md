@@ -80,12 +80,37 @@ imgds show practice-pea     # the description, the numbers and the history
 
 The history has two versions: the dataset as it started, and your addition, with your name and your note.
 
+**5. Remove a photo.** Say this one turned out to be of the wrong plant:
+
+```bash
+imgds remove practice-pea score_2/Ambassador-Ae2.jpg --note "wrong plant"
+imgds list                  # 18 images now
+```
+
+It shows what it will remove and asks `Remove them? [y/N]`. The history now has a third version. The second version still has the photo.
+
 **Clean up** when you're done, and point `imgds` back at the real datasets:
 
 ```bash
 rm -rf /tmp/$USER/practice-store /tmp/$USER/new_photos
 export IMAGE_DATASETS=/jic/research-projects/image-datasets     # or start a new session
 ```
+
+## Remove images
+
+To take images out of a dataset, name them and say why:
+
+```bash
+imgds remove pea-disease-scores score_2/JI0077-Ae1.jpg --note "photo of the wrong plant"
+```
+
+Give each image as its path in the dataset (`score_2/JI0077-Ae1.jpg`), or just its name if no other image has it. You can also give a copy of the image, or a folder of copies: they are matched by their contents, so the names don't matter. For a long list, put one name per line in a text file and use `--list names.txt`. In a counting dataset the image's label file goes with it. As with `add`, it finds every image first and asks before changing anything.
+
+The removal is a new version, with your name and your note. Earlier versions keep the images, so a model trained on one of them can still be explained and rebuilt, and a removal can be undone by adding the images again. Model projects only see the change after `dvc update`.
+
+To fix a wrong score, remove the photo and add it again with the right `--class`.
+
+Removed images are still in the dataset's earlier versions, which anyone at JIC can read. If an image must go for good (it should never have been shared), email Informatics instead: it has to be deleted from every version.
 
 ## Photos for a model project
 
@@ -114,3 +139,5 @@ The test photos stay as they were (new photos go into training, or take their ow
 - "JPEG is cut short": the copy didn't finish; copy that file again.
 - "already in the dataset ... under another class": one of the two labels is wrong. Tell the dataset's contact (`imgds show <dataset>`).
 - "no label file": export the labels for that photo, or leave it out.
+- `imgds remove` says "not in the dataset": check the name with `ls /jic/research-projects/image-datasets/<dataset>/images/<category>`.
+- `imgds remove` says "more than one image has this name": give the path, such as `score_2/photo.jpg`.
