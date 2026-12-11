@@ -73,6 +73,8 @@ In this tutorial, you will first work locally and then push your repository to G
 
 > **JIC's GitLab:** `git.nbi.ac.uk` is the NBI GitLab server. It's reachable from anywhere on the NBI network, including the HPC login nodes, so `git clone`/`git push`/`git pull` against a `git.nbi.ac.uk` URL work the same whether you're on your own machine or already logged into the HPC.
 
+> **Your personal space holds only 10 projects.** Projects inside a **group** don't count towards that limit, and a group can hold as many as you need. So the proper way to use `git.nbi.ac.uk` is to split your work into groups: one for your own projects, and others to share with your lab or collaborators. Their URLs look like `https://git.nbi.ac.uk/<group>/<project>.git`.
+
 ## 3. Create your first repository
 
 You'll use a small example research project:
@@ -283,6 +285,8 @@ For example:
 ```bash
 git remote add origin https://git.nbi.ac.uk/username/plant-analysis.git
 ```
+
+If the project is in a group, the group name takes the place of your username (Section 2).
 
 **Push your repository**
 
