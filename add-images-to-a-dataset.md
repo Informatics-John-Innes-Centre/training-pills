@@ -1,6 +1,6 @@
-# Add Images to a Dataset
+# Add or Remove Images
 
-## Adding your latest photos to a dataset in the central repository
+## Adding your latest photos to a dataset in the central repository, or taking some out
 
 **Time:** about 10 minutes, plus copying time for large batches
 **Level:** Beginner. You need an HPC account.
@@ -117,6 +117,8 @@ Removed images are still in the dataset's earlier versions, which anyone at JIC 
 New photos go into the dataset, not into the model project. A project that uses the dataset brings in the new version with `dvc update data/<dataset>.dvc`, commits it and trains again (see *Your images* in [Training Image Models](training-image-models)). If you try to add photos to the project directly, its script stops and tells you where they go.
 
 ## Other folder layouts
+
+Photos labelled in Labelme can go in as they are, with their `.json` files: see [Label Your Images](label-your-images).
 
 If your folder already has one subfolder per category (`new_photos/score_1/`, `new_photos/score_2/` ...), leave out `--class`. Category names must match the dataset's exactly; the command lists them if one doesn't.
 

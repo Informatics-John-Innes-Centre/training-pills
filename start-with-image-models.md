@@ -1,17 +1,21 @@
-# Image Datasets and Models at JIC: Start Here
+# Start Here: Image Datasets at JIC
 
-## A central repository for annotated images, and the models built from it
+## A central repository for annotated images: data first, models second
 
 **Time:** about 5 minutes
 **Level:** No experience needed. This page has no commands.
 
-Many groups at JIC hold collections of labelled images: disease scores, counts, growth stages. Today they sit in separate folders, often in a single copy, with the rules behind the labels in someone's head. We are bringing them into one repository, where each dataset has its labels, a short description and a full history of every change.
+Image models keep getting better, but a model is only as good as the images it learns from, and images are only as good as what is known about them. At JIC, that is where the problems are:
 
-The aim is a long-term collection of curated phenotyping data: images whose labels have been checked and explained by the people who scored them. Each dataset that goes in can train models that take over repetitive scoring and counting, and gives a shared reference that makes manual phenotyping more consistent where it is still done by eye.
+- **Little is written down.** Image collections sit in group folders, on external disks and on instruments, often in a single copy, with the rules behind the labels in someone's head.
+- **Labels are missing or kept apart.** Many images have never been labelled, and many scores live in Excel sheets, separate from the photos.
+- **Nothing is traceable.** There is no record of who labelled what, or when, or what changed since.
 
-Everyone at JIC can see the datasets, use them and add images to them, so the repository is for images that can be shared within JIC. Each dataset names its owner and who to ask about it. Models are trained from these datasets and can then count or score new images for you; each model records exactly which version of the images it learned from.
+The repository fixes these. Each dataset is in one place, `/jic/research-projects/image-datasets`, which everyone at JIC can see, use and add to. Each has a short description of what its labels mean and who owns it. Every addition or change is a new version, recorded with who made it and why. Models come second: each one records exactly which version of a dataset it learned from, so its results can be traced and repeated.
 
-The repository is at the proof-of-concept stage. Adding images to a dataset takes one command on the HPC, and a ten-minute practice run shows how ([Add Images to a Dataset](add-images-to-a-dataset)). For a new dataset, talk to Informatics first.
+The data doesn't depend on any one tool. A dataset is a plain folder of images with text files beside it. Git and DVC keep the history, and if a better tool comes along, the data moves with no loss.
+
+The repository is at the proof-of-concept stage. Adding images to a dataset takes one command on the HPC, and a ten-minute practice run shows how ([Add or Remove Images](add-images-to-a-dataset)). For a new dataset, talk to Informatics first.
 
 ## How a dataset gets in
 
@@ -26,7 +30,11 @@ We tried this with four datasets that groups already had, and trained a model on
 - **Wheat heads.** 6,515 field photos with 275,371 heads marked. The model is off by about 10 heads in 49 on photos from other sites, against 3 on photos like its training set. Adding labelled photos from new sites is what improves it.
 - **Flea beetle larvae.** 266 images with 9,757 larvae marked at three stages. The labels needed converting and the stage order working out. The model is off by less than one larva in 47.
 
-The lesson from all four: most of the work is in the data, and a good, versioned dataset outlasts any one model. The [Image Datasets page](https://informatics.jic.ac.uk/ai-image-models/) has the model report for each.
+The lesson from all four: most of the work is in the data, and a good, versioned dataset outlasts any one model.
+
+## Why it's worth the effort
+
+Labelling and describing images takes time now. In return, it gives you models that take over repetitive scoring and counting, data you and others can analyse again, and a shared reference that makes scoring by eye more consistent. You are the first to benefit: less time on repetitive phenotyping, more on research. The [Image Datasets page](https://informatics.jic.ac.uk/ai-image-models/) has the model report for each.
 
 ## Your own photos: who sees them
 
@@ -40,13 +48,15 @@ Only photos that can be shared within JIC go in the repository.
 
 ## What do you want to do?
 
+- Look at the datasets, their history, or use one: [Find and Use a Dataset](find-and-use-a-dataset)
+- Label your photos, by category or by marking objects: [Label Your Images](label-your-images)
 - Bring a new set of labelled images: [Describe a New Image Dataset](describe-a-new-image-dataset)
-- Add your latest photos to a dataset: [Add Images to a Dataset](add-images-to-a-dataset)
+- Add photos to a dataset, or take some out: [Add or Remove Images](add-images-to-a-dataset)
 - Count or score new photos with an existing model: [Count or Score New Images](count-or-score-new-images)
 - Understand a model report: [Read Model Results](read-model-results)
 - Train and compare models yourself (needs HPC experience): [Training Image Models](training-image-models)
 
-You don't need the command line for any of the first four. Send your images or questions to us and we'll go through it with you.
+You don't need the command line to label photos, describe a dataset or read a report. Send your images or questions to us and we'll go through it with you.
 
 ## Getting help
 
